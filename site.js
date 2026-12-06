@@ -1,18 +1,25 @@
-/* FEEDOM waitlist page.
+/* Feedom website script (home page only).
  *
- * Two jobs: take the email, then take the 5-question survey.
+ * Jobs: the mobile menu, the store and payment links, the email sign-up, then the 5-question survey.
  *
- * THE ONE SETTING THAT MATTERS (now live: true, the database side was applied on 2026-11-20)
- *   live: false  -> draft mode. Nothing is sent anywhere. Test entries are kept in this browser only
- *                   (localStorage, key "feedom-waitlist-draft") and a dark note shows at the top of the page.
- *   live: true   -> emails and answers go to the FEEDOM Supabase project (Frankfurt) through two
- *                   functions, join_waitlist and save_waitlist_survey. Apply
- *                   backend/supabase/migrations/20261120000001_waitlist.sql first, or every sign-up fails.
+ * THE SETTINGS (CONFIG below)
+ *   live: true    -> emails and answers go to the Feedom Supabase project (Frankfurt) through two
+ *                    functions, join_waitlist and save_waitlist_survey (migration 20261120000001_waitlist.sql).
+ *   live: false   -> draft mode. Nothing is sent anywhere. Test entries are kept in this browser only
+ *                    (localStorage, key "feedom-waitlist-draft") and a dark note shows at the top of the page.
+ *   stores        -> store page of each browser. Empty means the card says "Coming with the beta"
+ *                    (Safari says "In final testing" until its link is set).
+ *   plans         -> the paid plans on the Pricing cards. Keep them the same as PAYMENTS.PLANS in
+ *                    extension/src/background/config.js. Payments run through ExtensionPay (extensionpay.com,
+ *                    with Stripe) inside the extension, so the buttons point to Download by default. Set url
+ *                    only if you have a web link to ExtensionPay's payment page for that plan.
+ *   trialDays     -> shown in the Pricing line; 0 hides the trial sentence.
  *
- * The address and key below are public by design (the extension uses the same pair). The database
+ * The Supabase address and key below are public by design (the extension uses the same pair). The database
  * allows this key to call the two functions and nothing else: it cannot read the list.
  *
- * No cookies, no analytics, no storage in live mode. The survey token lives in memory only.
+ * No cookies, no analytics. The survey token lives in memory only. The cookie notice (cookie.js) keeps
+ * the visitor's choice in localStorage under "feedom-consent".
  */
 (function () {
   'use strict';
@@ -21,7 +28,13 @@
     live: true,
     supabaseUrl: 'https://wcghlceaoepxgscvjewb.supabase.co',
     supabaseKey: 'sb_publishable_95UfNf7TE6ayqQBRcyGaDQ_wyA34b_Q',
-    timeoutMs: 10000
+    timeoutMs: 10000,
+    stores: { chrome: '', edge: '', firefox: '', safari: '' },
+    trialDays: 7,
+    plans: {
+      monthly: { price: '$4.99', per: 'a month', url: '' },
+      founding: { price: '$78', per: 'once, yours for good', url: '' }
+    }
   };
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
@@ -30,6 +43,66 @@
   var screens = { landing: $('#landing'), confirm: $('#confirm'), thanks: $('#thanks') };
   var surveyToken = null;       // in memory only
   var joinedEmail = null;
+
+  // ---------- mobile menu ----------
+  (function () {
+    var btn = $('.gnav-menu');
+    var tray = $('#gnav-tray');
+    if (!btn || !tray) return;
+    btn.addEventListener('click', function () {
+      var open = tray.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    $$('a', tray).forEach(function (a) {
+      a.addEventListener('click', function () { tray.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); });
+    });
+  })();
+
+  // ---------- store links ----------
+  (function () {
+    var ua = navigator.userAgent;
+    var mine = /Firefox\//.test(ua) ? 'firefox'
+      : /Edg\//.test(ua) ? 'edge'
+      : /Chrome\//.test(ua) ? 'chrome'
+      : /Safari\//.test(ua) ? 'safari' : '';
+    var anyLive = false;
+    $$('.store[data-store]').forEach(function (a) {
+      var key = a.getAttribute('data-store');
+      var url = CONFIG.stores[key];
+      if (url) {
+        anyLive = true;
+        a.href = url;
+        a.classList.remove('is-soon', 'is-testing');
+        a.classList.add('is-live');
+        a.removeAttribute('aria-disabled');
+        a.target = '_blank';
+        a.rel = 'noopener';
+      }
+      if (key === mine) { a.classList.add('is-mine'); a.parentNode.insertBefore(a, a.parentNode.firstChild); }
+    });
+    if (anyLive) $('#download-lede').textContent = 'Free during the beta. Pick your browser below.';
+  })();
+
+  // ---------- pricing ----------
+  (function () {
+    Object.keys(CONFIG.plans).forEach(function (key) {
+      var plan = CONFIG.plans[key];
+      var price = $('[data-price="' + key + '"]');
+      var per = $('[data-per="' + key + '"]');
+      var buy = $('[data-buy="' + key + '"]');
+      if (price && plan.price) price.textContent = plan.price;
+      if (per && plan.per) per.textContent = plan.per;
+      if (buy && plan.url) { buy.href = plan.url; buy.target = '_blank'; buy.rel = 'noopener'; }
+    });
+    var lede = $('#pricing-lede');
+    if (lede) {
+      if (CONFIG.trialDays > 0) lede.textContent = 'Every paid feature is yours to try free for ' + CONFIG.trialDays + ' days. No card needed to start.';
+      else lede.hidden = true;
+    }
+    $$('[data-buy]').forEach(function (a) {
+      if (CONFIG.trialDays <= 0 && a.textContent.indexOf('free') !== -1) a.textContent = 'Get the full toolkit';
+    });
+  })();
 
   // ---------- draft mode note ----------
   if (!CONFIG.live) $('#draft-note').hidden = false;
@@ -103,7 +176,7 @@
       var btn = $('button[type="submit"]', form);
       var label = btn.textContent;
       btn.disabled = true;
-      btn.textContent = 'Joining…';
+      btn.textContent = 'Joining...';
       var done = function (token) {
         joinedEmail = email;
         surveyToken = token;
@@ -142,7 +215,7 @@
     if (!CONFIG.live) { draftSave('survey', { email: joinedEmail, answers: answers }); finish(); return; }
     if (!surveyToken) { showError(survey, 'Your session ended. Reload the page and join again to save your answers.'); return; }
     btn.disabled = true;
-    btn.textContent = 'Saving…';
+    btn.textContent = 'Saving...';
     rpc('save_waitlist_survey', { p_token: surveyToken, p_answers: answers }).then(finish, function () {
       btn.disabled = false;
       btn.textContent = label;
@@ -154,7 +227,7 @@
   $('#share-btn').addEventListener('click', function () {
     var note = $('#share-note');
     var url = location.origin + location.pathname;
-    var data = { title: 'FEEDOM', text: 'Take back your digital freedom. Join the free FEEDOM beta.', url: url };
+    var data = { title: 'Feedom', text: 'Take back your digital freedom. Join the free Feedom beta.', url: url };
     if (navigator.share) { navigator.share(data).catch(function () { /* closed by the person */ }); return; }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(url).then(

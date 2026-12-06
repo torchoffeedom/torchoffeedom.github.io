@@ -3,240 +3,878 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FEEDOM: Take back your digital freedom</title>
-  <meta name="description" content="FEEDOM is a calm browser extension that removes endless short videos, clickbait and outrage from YouTube, Instagram, TikTok, Facebook and X, so you see only what you choose. Join the free beta.">
-  <meta name="theme-color" content="#F7F5F0">
-  <link rel="canonical" href="https://torchoffeedom.github.io/">
+  <title>Feedom: Take back your digital freedom</title>
+  <meta name="description" content="Feedom is a browser extension that removes Shorts, Reels, recommendations, clickbait and outrage from YouTube, Instagram, TikTok, Facebook and X, and can switch off your camera and microphone for every website. Join the free beta.">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://feedom.world/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="FEEDOM: Take back your digital freedom">
-  <meta property="og:description" content="FEEDOM is a calm browser extension that clears endless short videos, clickbait and outrage from your feeds, so you see only what you choose. Join the free beta.">
-  <meta property="og:url" content="https://torchoffeedom.github.io/">
-  <meta property="og:image" content="https://torchoffeedom.github.io/assets/og.png">
+  <meta property="og:title" content="Feedom: Take back your digital freedom">
+  <meta property="og:description" content="Feedom removes Shorts, Reels, recommendations, clickbait and outrage from YouTube, Instagram, TikTok, Facebook and X, and can switch off your camera and microphone for every website. Join the free beta.">
+  <meta property="og:url" content="https://feedom.world/">
+  <meta property="og:image" content="https://feedom.world/assets/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="128x128" href="assets/icon-128.png">
   <link rel="apple-touch-icon" href="assets/icon-128.png">
-  <link rel="stylesheet" href="waitlist.css">
+  <link rel="stylesheet" href="site.css">
 </head>
 <body>
 
 <!--
-  HOW TO EDIT THIS PAGE
+  HOW TO EDIT THIS PAGE (Apple-style design, 2026-12-06)
   - All words are plain text in this file. Change them in place.
-  - The look (calm direction, 2026-12-06) is in waitlist.css: the palette is the variables at the top.
-  - The email list is switched on in waitlist.js (one setting at the top, "live").
-  - Pictures: assets/hero-desk.jpg (generated, from feedom design/calm-direction-2026-12-06/).
+  - The look is site.css. It follows DESIGN-apple.md: one blue for everything you can press,
+    full-bleed tiles that alternate light and dark, pill buttons, no shadows except under the laptop.
+  - The laptop in the hero is drawn in HTML and CSS (class "laptop"), so its screen can be edited as text.
+  - Store links, the founding member payment link and the email list are set at the top of site.js (CONFIG).
+  - Icons: the brand marks are from Simple Icons (CC0). The other icons are drawn for Feedom.
 -->
 
-<!-- The FEEDOM dove logo (1-bit pixel art, from feedom design/logo-dove.svg; one unit = one pixel of the 35 x 33 grid). The two big hero eye images are used in the hero only. -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <defs>
-    <symbol id="logo-eye" viewBox="0 0 35 33"><path fill="currentColor" shape-rendering="crispEdges" d="M11 0h1v1h-1zM10 1h1v1h-1zM12 1h1v1h-1zM10 2h1v1h-1zM13 2h1v1h-1zM0 3h1v1h-1zM9 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM9 4h1v1h-1zM15 4h1v1h-1zM1 5h3v1h-3zM9 5h1v1h-1zM16 5h1v1h-1zM1 6h1v1h-1zM4 6h2v1h-2zM9 6h1v1h-1zM17 6h1v1h-1zM26 6h4v1h-4zM1 7h1v1h-1zM6 7h2v1h-2zM9 7h1v1h-1zM18 7h1v1h-1zM25 7h1v1h-1zM30 7h1v1h-1zM1 8h1v1h-1zM8 8h5v1h-5zM19 8h1v1h-1zM24 8h1v1h-1zM31 8h1v1h-1zM1 9h1v1h-1zM13 9h3v1h-3zM20 9h1v1h-1zM24 9h1v1h-1zM32 9h3v1h-3zM1 10h1v1h-1zM16 10h1v1h-1zM21 10h1v1h-1zM23 10h1v1h-1zM32 10h1v1h-1zM2 11h1v1h-1zM17 11h2v1h-2zM21 11h2v1h-2zM31 11h1v1h-1zM2 12h1v1h-1zM19 12h1v1h-1zM21 12h1v1h-1zM30 12h1v1h-1zM3 13h1v1h-1zM20 13h1v1h-1zM30 13h1v1h-1zM4 14h1v1h-1zM29 14h1v1h-1zM5 15h1v1h-1zM29 15h1v1h-1zM6 16h1v1h-1zM29 16h1v1h-1zM7 17h1v1h-1zM29 17h1v1h-1zM8 18h1v1h-1zM29 18h1v1h-1zM9 19h3v1h-3zM28 19h1v1h-1zM12 20h1v1h-1zM28 20h1v1h-1zM13 21h1v1h-1zM28 21h1v1h-1zM12 22h1v1h-1zM27 22h1v1h-1zM11 23h1v1h-1zM26 23h1v1h-1zM10 24h1v1h-1zM25 24h1v1h-1zM8 25h2v1h-2zM24 25h1v1h-1zM6 26h2v1h-2zM21 26h3v1h-3zM4 27h2v1h-2zM14 27h7v1h-7zM3 28h1v1h-1zM13 28h1v1h-1zM4 29h1v1h-1zM13 29h1v1h-1zM5 30h1v1h-1zM12 30h1v1h-1zM6 31h2v1h-2zM11 31h1v1h-1zM8 32h3v1h-3z"/></symbol>
-  </defs>
-</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="dove" viewBox="0 0 35 33"><path fill="currentColor" shape-rendering="crispEdges" d="M11 0h1v1h-1zM10 1h1v1h-1zM12 1h1v1h-1zM10 2h1v1h-1zM13 2h1v1h-1zM0 3h1v1h-1zM9 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM9 4h1v1h-1zM15 4h1v1h-1zM1 5h3v1h-3zM9 5h1v1h-1zM16 5h1v1h-1zM1 6h1v1h-1zM4 6h2v1h-2zM9 6h1v1h-1zM17 6h1v1h-1zM26 6h4v1h-4zM1 7h1v1h-1zM6 7h2v1h-2zM9 7h1v1h-1zM18 7h1v1h-1zM25 7h1v1h-1zM30 7h1v1h-1zM1 8h1v1h-1zM8 8h5v1h-5zM19 8h1v1h-1zM24 8h1v1h-1zM31 8h1v1h-1zM1 9h1v1h-1zM13 9h3v1h-3zM20 9h1v1h-1zM24 9h1v1h-1zM32 9h3v1h-3zM1 10h1v1h-1zM16 10h1v1h-1zM21 10h1v1h-1zM23 10h1v1h-1zM32 10h1v1h-1zM2 11h1v1h-1zM17 11h2v1h-2zM21 11h2v1h-2zM31 11h1v1h-1zM2 12h1v1h-1zM19 12h1v1h-1zM21 12h1v1h-1zM30 12h1v1h-1zM3 13h1v1h-1zM20 13h1v1h-1zM30 13h1v1h-1zM4 14h1v1h-1zM29 14h1v1h-1zM5 15h1v1h-1zM29 15h1v1h-1zM6 16h1v1h-1zM29 16h1v1h-1zM7 17h1v1h-1zM29 17h1v1h-1zM8 18h1v1h-1zM29 18h1v1h-1zM9 19h3v1h-3zM28 19h1v1h-1zM12 20h1v1h-1zM28 20h1v1h-1zM13 21h1v1h-1zM28 21h1v1h-1zM12 22h1v1h-1zM27 22h1v1h-1zM11 23h1v1h-1zM26 23h1v1h-1zM10 24h1v1h-1zM25 24h1v1h-1zM8 25h2v1h-2zM24 25h1v1h-1zM6 26h2v1h-2zM21 26h3v1h-3zM4 27h2v1h-2zM14 27h7v1h-7zM3 28h1v1h-1zM13 28h1v1h-1zM4 29h1v1h-1zM13 29h1v1h-1zM5 30h1v1h-1zM12 30h1v1h-1zM6 31h2v1h-2zM11 31h1v1h-1zM8 32h3v1h-3z"/></symbol>
+<symbol id="b-yt" viewBox="0 0 24 24"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></symbol>
+<symbol id="b-ig" viewBox="0 0 24 24"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol>
+<symbol id="b-tt" viewBox="0 0 24 24"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol>
+<symbol id="b-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></symbol>
+<symbol id="b-x" viewBox="0 0 24 24"><path fill="currentColor" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></symbol>
+<symbol id="b-chrome" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C8.21 0 4.831 1.757 2.632 4.501l3.953 6.848A5.454 5.454 0 0 1 12 6.545h10.691A12 12 0 0 0 12 0zM1.931 5.47A11.943 11.943 0 0 0 0 12c0 6.012 4.42 10.991 10.189 11.864l3.953-6.847a5.45 5.45 0 0 1-6.865-2.29zm13.342 2.166a5.446 5.446 0 0 1 1.45 7.09l.002.001h-.002l-5.344 9.257c.206.01.413.016.621.016 6.627 0 12-5.373 12-12 0-1.54-.29-3.011-.818-4.364zM12 16.364a4.364 4.364 0 1 1 0-8.728 4.364 4.364 0 0 1 0 8.728Z"/></symbol>
+<symbol id="b-firefox" viewBox="0 0 24 24"><path fill="currentColor" d="M8.824 7.287c.008 0 .004 0 0 0zm-2.8-1.4c.006 0 .003 0 0 0zm16.754 2.161c-.505-1.215-1.53-2.528-2.333-2.943.654 1.283 1.033 2.57 1.177 3.53l.002.02c-1.314-3.278-3.544-4.6-5.366-7.477-.091-.147-.184-.292-.273-.446a3.545 3.545 0 01-.13-.24 2.118 2.118 0 01-.172-.46.03.03 0 00-.027-.03.038.038 0 00-.021 0l-.006.001a.037.037 0 00-.01.005L15.624 0c-2.585 1.515-3.657 4.168-3.932 5.856a6.197 6.197 0 00-2.305.587.297.297 0 00-.147.37c.057.162.24.24.396.17a5.622 5.622 0 012.008-.523l.067-.005a5.847 5.847 0 011.957.222l.095.03a5.816 5.816 0 01.616.228c.08.036.16.073.238.112l.107.055a5.835 5.835 0 01.368.211 5.953 5.953 0 012.034 2.104c-.62-.437-1.733-.868-2.803-.681 4.183 2.09 3.06 9.292-2.737 9.02a5.164 5.164 0 01-1.513-.292 4.42 4.42 0 01-.538-.232c-1.42-.735-2.593-2.121-2.74-3.806 0 0 .537-2 3.845-2 .357 0 1.38-.998 1.398-1.287-.005-.095-2.029-.9-2.817-1.677-.422-.416-.622-.616-.8-.767a3.47 3.47 0 00-.301-.227 5.388 5.388 0 01-.032-2.842c-1.195.544-2.124 1.403-2.8 2.163h-.006c-.46-.584-.428-2.51-.402-2.913-.006-.025-.343.176-.389.206-.406.29-.787.616-1.136.974-.397.403-.76.839-1.085 1.303a9.816 9.816 0 00-1.562 3.52c-.003.013-.11.487-.19 1.073-.013.09-.026.181-.037.272a7.8 7.8 0 00-.069.667l-.002.034-.023.387-.001.06C.386 18.795 5.593 24 12.016 24c5.752 0 10.527-4.176 11.463-9.661.02-.149.035-.298.052-.448.232-1.994-.025-4.09-.753-5.844z"/></symbol>
+<symbol id="i-shorts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 9.5v5l4-2.5z"/></symbol>
+<symbol id="i-trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+<symbol id="i-click" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l6.5 16 2.3-6.7L19.5 11z"/><path d="M13 13l6 6"/></symbol>
+<symbol id="i-ad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M6.5 15l2.2-6 2.2 6M7.3 13h2.8"/><path d="M13.5 9h1.8a3 3 0 010 6h-1.8z"/></symbol>
+<symbol id="i-side" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="M15 4.5v15"/><path d="M17 8.5h2.5M17 11.5h2.5"/></symbol>
+<symbol id="i-stories" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke-dasharray="3.2 2.4"/><circle cx="12" cy="12" r="5"/></symbol>
+<symbol id="i-comment" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v10.5H9.5L5 20v-4H4z"/></symbol>
+<symbol id="i-live" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.2"/><path d="M7.8 7.8a6 6 0 000 8.4M16.2 7.8a6 6 0 010 8.4M4.9 4.9a10 10 0 000 14.2M19.1 4.9a10 10 0 010 14.2"/></symbol>
+<symbol id="i-autoplay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6v12l8.5-6z"/><path d="M17 6v12M20 6v12"/></symbol>
+<symbol id="i-dm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10.5 13.5"/><path d="M21 3l-6.5 18-4-7.5-7.5-4z"/></symbol>
+<symbol id="i-topic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12.5V4a1 1 0 011-1h8.5L21 11.5 12.5 20z"/><circle cx="7.5" cy="7.5" r="1.4"/></symbol>
+<symbol id="i-words" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18l4.5-12L12 18M4.7 14h5.6"/><path d="M14 10.5a3 3 0 013-1.5c1.7 0 3 1 3 3V18M20 14c-4 0-6 .6-6 2.1 0 1.2 1 1.9 2.4 1.9 2 0 3.6-1.3 3.6-3.5"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5h3.5l1.8-2.5h7.4l1.8 2.5H21v11H3z"/><circle cx="12" cy="13" r="3.6"/></symbol>
+<symbol id="i-camoff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5h3.5l1.8-2.5h7.4l1.8 2.5H21v11H3z"/><circle cx="12" cy="13" r="3.6"/><path d="M3 3l18 18"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/></symbol>
+<symbol id="i-scroll" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/><path d="M5 12h14" stroke-dasharray="2 2"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="M7 13.5h3M7 16.5h3M14 13.5h3"/></symbol>
+<symbol id="i-focus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></symbol>
+<symbol id="i-sets" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5M3 16.5L12 21l9-4.5"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7a4 4 0 018 0v3.5"/></symbol>
+<symbol id="i-sync" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 00-14.5-4.5M4 13a8 8 0 0014.5 4.5"/><path d="M5 3v4h4M19 21v-4h-4"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></symbol>
+<symbol id="i-teach" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v10.5H9.5L5 20v-4H4z"/><path d="M8.5 11l2.3 2.3 4.7-4.6"/></symbol>
+<symbol id="i-hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12s3.3-6 9-6 9 6 9 6-3.3 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.6"/><path d="M4 4l16 16"/></symbol>
+<symbol id="i-device" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="1.5"/><path d="M2 19.5h20"/></symbol>
+<symbol id="i-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9a14 14 0 0119 0M5.5 12.2a9.5 9.5 0 0113 0M8.6 15.3a5 5 0 016.8 0"/><circle cx="12" cy="18.6" r="1" fill="currentColor"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></symbol>
+<symbol id="i-toggles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="6" rx="3"/><circle cx="17.5" cy="7.5" r="1.6"/><rect x="3" y="13.5" width="18" height="6" rx="3"/><circle cx="6.5" cy="16.5" r="1.6"/></symbol>
+<symbol id="i-lock-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 018 0v3"/></symbol>
+<symbol id="i-chev-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></symbol>
+<symbol id="i-chev-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4l8 8-8 8"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7.5 7.5L12 3l4.5 4.5"/><path d="M6 11H4.5v10h15V11H18"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></symbol>
+<symbol id="i-tabs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="13" height="13" rx="2"/><path d="M8 4h11a2 2 0 012 2v11"/></symbol>
+<symbol id="i-sidebar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M9.5 4.5v15"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7.5 9 7.5"/><path d="M5.5 9v11h13V9"/></symbol>
+<symbol id="i-subs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M6 4h12"/><path d="M10.5 11v5l4-2.5z"/></symbol>
+<symbol id="i-library" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="4" height="16" rx="1"/><rect x="9" y="4" width="4" height="16" rx="1"/><path d="M15.5 5l3.8-1 2.7 15.5-3.8 1z"/></symbol>
+<symbol id="i-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></symbol>
+<symbol id="i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h14M5 13h14M5 17h9"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></symbol>
+<symbol id="i-trashcan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16M9 6.5V4h6v2.5M6 6.5l1 14h10l1-14"/></symbol>
+<symbol id="i-envelope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 6l9 7 9-7"/></symbol>
+<symbol id="i-bubble" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4c5 0 9 3.2 9 7.3s-4 7.2-9 7.2c-1 0-2-.1-2.9-.4L5 20l1-3.6C4.2 15.1 3 13.3 3 11.3 3 7.2 7 4 12 4z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.8 8.2l-2.4 5.2-5.2 2.4 2.4-5.2z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-flower" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><g stroke="none"><ellipse cx="12" cy="6.5" rx="2.6" ry="4" fill="#fbbc05"/><ellipse cx="12" cy="17.5" rx="2.6" ry="4" fill="#4285f4"/><ellipse cx="6.5" cy="12" rx="4" ry="2.6" fill="#34a853"/><ellipse cx="17.5" cy="12" rx="4" ry="2.6" fill="#ea4335"/><ellipse cx="8.1" cy="8.1" rx="2.4" ry="3.6" transform="rotate(-45 8.1 8.1)" fill="#f9a03f" opacity=".9"/><ellipse cx="15.9" cy="15.9" rx="2.4" ry="3.6" transform="rotate(-45 15.9 15.9)" fill="#7b61ff" opacity=".9"/><ellipse cx="15.9" cy="8.1" rx="2.4" ry="3.6" transform="rotate(45 15.9 8.1)" fill="#ff6d8a" opacity=".9"/><ellipse cx="8.1" cy="15.9" rx="2.4" ry="3.6" transform="rotate(45 8.1 15.9)" fill="#2ec4b6" opacity=".9"/></g></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></symbol>
+<symbol id="i-edge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.5 13.5c1-4 5-6 8.5-5.5s5.8 3.2 5.2 6c-.4 1.8-2.4 2.6-4.4 2.2"/><path d="M7.5 17.5c2.4 2.5 7.6 3 11-.5"/></symbol>
+<symbol id="i-safari" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M15.8 8.2l-2.4 5.2-5.2 2.4 2.4-5.2z" fill="currentColor" stroke="none"/><path d="M12 3.6v1.6M12 18.8v1.6M3.6 12h1.6M18.8 12h1.6"/></symbol>
+</defs></svg>
 
 <a class="skip" href="#join">Skip to the beta sign-up</a>
+<div id="draft-note" class="draft-note" hidden>Draft mode: nothing is sent to a server. Test entries stay in this browser only.</div>
 
-<div id="draft-note" class="draft-note" hidden>
-  Draft mode: nothing is sent to a server. Test entries stay in this browser only.
+<!-- ============ GLOBAL NAV ============ -->
+<nav class="gnav" aria-label="Feedom">
+  <div class="wide gnav-in">
+    <a class="gnav-home" href="./" aria-label="Feedom home"><svg class="dove" viewBox="0 0 35 33" aria-hidden="true"><use href="#dove"/></svg></a>
+    <ul class="gnav-links">
+      <li><a href="#why">Why Feedom</a></li>
+      <li><a href="#blocks">What it blocks</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#kids">Kids</a></li>
+      <li><a href="#iphone">iPhone</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#download">Download</a></li>
+      <li><a href="#faq">Help</a></li>
+    </ul>
+    <button class="gnav-menu" type="button" aria-expanded="false" aria-controls="gnav-tray" aria-label="Menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </div>
+  <div class="gnav-tray" id="gnav-tray">
+    <ul>
+      <li><a href="#why">Why Feedom</a></li>
+      <li><a href="#blocks">What it blocks</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#kids">Kids</a></li>
+      <li><a href="#iphone">iPhone</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#download">Download</a></li>
+      <li><a href="#faq">Help</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ============ SUB NAV (frosted, sticky) ============ -->
+<div class="subnav">
+  <div class="wide subnav-in">
+    <a class="subnav-title" href="#top">Feedom</a>
+    <ul class="subnav-links">
+      <li><a href="#why">Overview</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#compare">Compare platforms</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+    </ul>
+    <a class="btn btn-small" href="#join">Join the beta</a>
+  </div>
 </div>
 
 <main id="landing">
 
-  <!-- ============ 1. HERO ============ -->
-  <section class="hero" aria-labelledby="hero-title">
-    <header class="bar wrap">
-      <a class="brand" href="./" aria-label="FEEDOM home">
-        <svg class="brand-dove" viewBox="0 0 35 33" shape-rendering="crispEdges" aria-hidden="true"><use href="#logo-eye"/></svg>
-        <span class="brand-name">FEEDOM</span>
-      </a>
-      <nav class="nav" aria-label="Sections">
-        <a href="#how">How it works</a>
-        <a href="#privacy">Privacy</a>
-        <a href="#beta">Beta</a>
-      </nav>
-      <a class="btn btn-small" href="#join">Join the beta</a>
-    </header>
-
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow">For YouTube, Instagram, TikTok, Facebook and X</p>
-        <h1 id="hero-title">Take back your digital freedom.</h1>
-        <p class="lede">FEEDOM is a quiet browser extension that clears the noise from your feeds: endless short videos, clickbait, outrage and trending traps. You keep the people and ideas you care about, and nothing else.</p>
-        <form class="wl-form" id="join" novalidate>
-          <label class="sr" for="email-hero">Email address</label>
-          <div class="wl-row">
-            <input id="email-hero" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Your email address" required>
-            <button class="btn" type="submit">Join the free beta</button>
-          </div>
-          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <p class="wl-error" role="alert" hidden></p>
-          <p class="consent">We will only email you about the beta and the launch. Unsubscribe any time. <a href="privacy.html#waitlist">Privacy policy</a></p>
-        </form>
+  <!-- ============ 1. HERO: the laptop ============ -->
+  <section class="tile hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap">
+      <p class="eyebrow">Feedom</p>
+      <h1 class="headline" id="hero-title">Take back your<br>digital freedom.</h1>
+      <p class="hero-sub">Your feeds, without the traps.</p>
+      <div class="ctas">
+        <a class="btn" href="#join">Join the free beta</a>
+        <a class="btn btn-ghost" href="#blocks">See what it blocks</a>
       </div>
-      <figure class="hero-art">
-        <img src="assets/hero-desk.jpg" width="1365" height="768" alt="A laptop on a sunny wooden desk showing a calm, uncluttered feed, next to a small plant.">
+      <p class="hero-note">For Chrome, Edge, Brave, Firefox and Safari. Free to start.</p>
+    </div>
+
+    <div class="wide">
+      <figure class="mac" aria-label="A silver laptop. A browser shows a video site cleaned by Feedom: Shorts and Trending are gone, and the glass Feedom panel shows 214 posts hidden and 1 hour 12 minutes saved today.">
+        <div class="mac-dev">
+          <div class="mac-screen" aria-hidden="true">
+            <div class="menubar">
+              <img class="mb-dove" src="assets/favicon-32.png" alt="">
+              <b>Safari</b><span>File</span><span>Edit</span><span>View</span><span>History</span><span>Bookmarks</span>
+              <span class="mb-right"><span class="batt"></span><svg class="mi"><use href="#i-wifi"/></svg><svg class="mi"><use href="#i-search"/></svg><svg class="mi"><use href="#i-toggles"/></svg><span>Sun Dec 6&nbsp;&nbsp;9:41</span></span>
+            </div>
+
+            <div class="win" style="left:3.2cqw; top:4.2cqw; width:62cqw; height:43cqw;">
+              <div class="win-tb">
+                <span class="lights"><i></i><i></i><i></i></span>
+                <svg class="ti"><use href="#i-sidebar"/></svg>
+                <svg class="ti"><use href="#i-chev-l"/></svg><svg class="ti"><use href="#i-chev-r"/></svg>
+                <span class="addr"><svg><use href="#i-lock-s"/></svg>youtube.com</span>
+                <span class="ext"><img src="assets/favicon-32.png" alt=""><em>214</em></span>
+                <svg class="ti"><use href="#i-share"/></svg><svg class="ti"><use href="#i-plus"/></svg><svg class="ti"><use href="#i-tabs"/></svg>
+              </div>
+              <div class="win-body">
+                <div class="vs">
+                  <div class="vs-side">
+                    <span><svg><use href="#i-home"/></svg>Home</span>
+                    <span class="gone"><svg><use href="#i-shorts"/></svg>Shorts</span>
+                    <span><svg><use href="#i-subs"/></svg>Subscriptions</span>
+                    <span class="gone"><svg><use href="#i-trend"/></svg>Trending</span>
+                    <span><svg><use href="#i-library"/></svg>Library</span>
+                    <span class="gone"><svg><use href="#i-live"/></svg>Live</span>
+                  </div>
+                  <div class="vs-main">
+                    <div class="vs-top"><span class="vs-search">Search</span><span class="vs-chip on">Following</span><span class="vs-chip">Science</span><span class="vs-chip">Cooking</span><span class="vs-chip">Music</span></div>
+                    <div class="vs-grid">
+                      <div class="vid"><img src="assets/img/canyon.jpg" alt=""><div class="vid-meta"><i style="--av:#e7b48a"></i><div><b>How rivers carve canyons</b><small>Earth Lab · 2 days ago</small></div></div></div>
+                      <div class="vid"><img src="assets/img/bread.jpg" alt=""><div class="vid-meta"><i style="--av:#d9c09a"></i><div><b>Sunday bread, step by step</b><small>Slow Kitchen · 5 days ago</small></div></div></div>
+                      <div class="vid"><img src="assets/img/lake.jpg" alt=""><div class="vid-meta"><i style="--av:#9cc7a8"></i><div><b>A quiet hike above the lake</b><small>Anna W. · 1 week ago</small></div></div></div>
+                      <div class="removed"><svg><use href="#i-shorts"/></svg>Shorts removed by <b>Feedom</b></div>
+                      <div class="vid"><img src="assets/img/piano.jpg" alt=""><div class="vid-meta"><i style="--av:#c9c2e6"></i><div><b>Piano lesson 12: chords</b><small>Keys at Home · 3 days ago</small></div></div></div>
+                      <div class="vid"><img src="assets/img/bike.jpg" alt=""><div class="vid-meta"><i style="--av:#b7d2c0"></i><div><b>Fixing an old bicycle</b><small>Garage Notes · 1 day ago</small></div></div></div>
+                      <div class="vid"><img src="assets/img/night.jpg" alt=""><div class="vid-meta"><i style="--av:#9aa9d6"></i><div><b>Night sky in December</b><small>Star Guide · 4 hours ago</small></div></div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="popup glass" style="right:3.4cqw; top:6.4cqw;">
+              <div class="pop-head"><img src="assets/favicon-32.png" alt="">Feedom<span class="pop-state">Protecting</span></div>
+              <div class="pop-stats"><div><strong>214</strong><span>posts hidden today</span></div><div><strong>1h 12m</strong><span>time saved</span></div></div>
+              <div class="pop-row">Short videos<span class="sw"></span></div>
+              <div class="pop-row">Recommendations<span class="sw"></span></div>
+              <div class="pop-row">Clickbait<span class="sw"></span></div>
+              <div class="pop-row">Comments<span class="sw off"></span></div>
+              <div class="pop-row">Camera and mic shield<span class="sw"></span></div>
+            </div>
+
+            <div class="dock glass">
+              <span class="app a-feedom run"><img src="assets/icon-128.png" alt=""></span>
+              <span class="app a-web run"><svg><use href="#i-compass"/></svg></span>
+              <span class="app a-msg"><svg><use href="#i-bubble"/></svg></span>
+              <span class="app a-mail"><svg><use href="#i-envelope"/></svg></span>
+              <span class="app a-cal"><small>Sun</small>6</span>
+              <span class="app a-photo"><svg><use href="#i-flower"/></svg></span>
+              <span class="app a-music"><svg><use href="#i-note"/></svg></span>
+              <span class="app a-notes"><svg><use href="#i-lines"/></svg></span>
+              <span class="app a-set"><svg><use href="#i-gear"/></svg></span>
+              <span class="app-sep"></span>
+              <span class="app a-trash"><svg><use href="#i-trashcan"/></svg></span>
+            </div>
+          </div>
+          <img class="mac-bezel" src="assets/img/macbook-air-silver.webp" alt="" width="2000" height="1211">
+        </div>
       </figure>
     </div>
-    <div class="hills" aria-hidden="true"></div>
   </section>
 
-  <!-- ============ 2. WHAT IT DOES ============ -->
-  <section class="section" aria-labelledby="what-title">
-    <div class="wrap">
-      <p class="eyebrow">What FEEDOM does</p>
-      <h2 id="what-title">Your feed, on your terms.</h2>
-      <p class="big-lede">Install it once. FEEDOM works quietly in the background every time you open a social site, and you can change everything from the toolbar.</p>
-      <ul class="cards">
-        <li><h3>Filters by topic</h3><p>Hide the topics you don't want, or show only the ones you do. A hidden post simply disappears and the feed closes the gap.</p></li>
-        <li><h3>Removes the traps</h3><p>Reels and Shorts, trending sidebars, sponsored posts and clickbait headlines are taken off the page.</p></li>
-        <li><h3>Gives you breaks</h3><p>Scroll stop offers a short pause when you keep scrolling, so an hour doesn't slip away unnoticed.</p></li>
-        <li><h3>Keeps your rhythm</h3><p>Weekly blocks close the sites in the mornings, at work or at bedtime, whatever your week looks like.</p></li>
-      </ul>
-    </div>
-  </section>
 
-  <!-- ============ 3. BEFORE AND AFTER ============ -->
-  <section class="section soft" aria-labelledby="compare-title">
+  <!-- ============ 1a. WHY: DESIGNED TO BE ADDICTIVE (black) ============ -->
+  <section class="tile black" id="why" aria-labelledby="why-title">
     <div class="wrap">
-      <p class="eyebrow">Before and after</p>
-      <h2 id="compare-title">Same accounts. A calmer place.</h2>
-      <p class="big-lede">You don't need to delete anything or go offline. FEEDOM only takes away what was built to keep you scrolling.</p>
-      <div class="compare">
-        <figure class="mock mock-before">
-          <div class="mock-head">Without FEEDOM</div>
-          <div class="mock-body" aria-hidden="true">
-            <div class="feed">
-              <div class="post loud">You won't believe what happened next. Share before it's gone!</div>
-              <div class="post loud">Short video, then the next, then the next</div>
-              <div class="post loud">Everyone is furious about this today</div>
-              <div class="post loud">10 things that will ruin your mood by lunch</div>
-            </div>
-            <aside class="side"><b>Trending</b><span>#outrage</span><span>#breaking</span><span>#unbelievable</span></aside>
-          </div>
-          <figcaption>Busy, loud and endless, with something new competing for your attention every second.</figcaption>
-        </figure>
-        <figure class="mock mock-after">
-          <div class="mock-head">With FEEDOM</div>
-          <div class="mock-body" aria-hidden="true">
-            <div class="feed">
-              <div class="post"><b>Anna</b> shared photos from the weekend with her family.</div>
-              <div class="post"><b>Peter</b> finished his first half marathon.</div>
-              <div class="post"><b>A channel you follow</b> posted a new tutorial.</div>
-            </div>
-          </div>
-          <figcaption>Only the people, creators and topics you chose. When you're done, you're done.</figcaption>
-        </figure>
+      <div class="intro">
+        <p class="eyebrow blue">Why Feedom</p>
+        <h2 class="title" id="why-title">Social media is designed<br>to be addictive.</h2>
+        <p class="lead-airy dim">The feed is not built to inform you or to connect you. It is built to keep you there, because your time is what gets sold. These are the four tricks behind it.</p>
       </div>
-    </div>
-  </section>
-
-  <!-- ============ 4. HOW IT WORKS ============ -->
-  <section class="section" id="how" aria-labelledby="how-title">
-    <div class="wrap">
-      <p class="eyebrow">How it works</p>
-      <h2 id="how-title">Three calm steps.</h2>
-      <ol class="steps">
-        <li><span class="step-n">1</span><div><h3>Add FEEDOM to your browser</h3><p>Chrome, Edge, Brave and Firefox. Create a free account with your email.</p></div></li>
-        <li><span class="step-n">2</span><div><h3>Choose what you want to see</h3><p>Pick topics to keep or hide, and switch off short videos, clickbait or sidebars.</p></div></li>
-        <li><span class="step-n">3</span><div><h3>Enjoy a quieter feed</h3><p>Correct a post's topic in two clicks whenever FEEDOM gets it wrong. It learns from you.</p></div></li>
+      <ol class="hooks">
+        <li>
+          <span class="hook-n">1</span>
+          <h3>A page with no bottom.</h3>
+          <p>Endless scroll and autoplay remove every natural place to stop. There is no last page, so there is never a moment that says "done".</p>
+          <p class="hook-fix"><svg aria-hidden="true"><use href="#i-scroll"/></svg>Feedom puts the stop back with Scroll stop and Weekly blocks.</p>
+        </li>
+        <li>
+          <span class="hook-n">2</span>
+          <h3>A slot machine in your pocket.</h3>
+          <p>Pull to refresh and you might get something great, or nothing. Rewards that come at random are the same trick slot machines use, and the hardest habit to break.</p>
+          <p class="hook-fix"><svg aria-hidden="true"><use href="#i-trend"/></svg>Feedom hides Shorts, Reels, Explore and "For you".</p>
+        </li>
+        <li>
+          <span class="hook-n">3</span>
+          <h3>An algorithm that learns your weak spots.</h3>
+          <p>Every pause is measured. What holds you for one more second gets served again. Anger and fear hold attention best, so the feed fills with them.</p>
+          <p class="hook-fix"><svg aria-hidden="true"><use href="#i-topic"/></svg>Feedom blocks the topics you choose, before you see them.</p>
+        </li>
+        <li>
+          <span class="hook-n">4</span>
+          <h3>Approval on a timer.</h3>
+          <p>Likes, streaks, red badges and "someone reacted" pull you back to check. Your need to belong becomes a reason to open the app again.</p>
+          <p class="hook-fix"><svg aria-hidden="true"><use href="#i-comment"/></svg>Feedom hides comments, Stories and the inbox link.</p>
+        </li>
       </ol>
     </div>
   </section>
 
-  <!-- ============ 5. TIME BACK ============ -->
-  <section class="section soft" aria-labelledby="goal-title">
+  <!-- ============ 1b. WHAT IT COSTS ============ -->
+  <section class="tile parchment" id="cost" aria-labelledby="cost-title">
     <div class="wrap">
-      <p class="eyebrow">Why it matters</p>
-      <h2 id="goal-title">Spend your hours where you choose.</h2>
-      <p class="big-lede">FEEDOM isn't about using social media less for its own sake. It's about giving the time back to the things that matter to you.</p>
-      <ul class="cards three">
-        <li><h3>Be with your people</h3><p>Dinner without a phone on the table. A long call. A walk with a friend.</p></li>
-        <li><h3>Make something</h3><p>Draw, write, build, cook, play music. Finish the thing you keep starting.</p></li>
-        <li><h3>Rest properly</h3><p>Fall asleep without one more video. Wake up without the morning scroll.</p></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ============ 6. PRIVACY ============ -->
-  <section class="section" id="privacy" aria-labelledby="privacy-title">
-    <div class="wrap two-col">
-      <div>
-        <p class="eyebrow">Private by design</p>
-        <h2 id="privacy-title">What you see stays with you.</h2>
-      </div>
-      <ul class="checks">
-        <li>Posts, pictures and your activity are checked on your own device. They are never sent to us.</li>
-        <li>Your free account keeps only your email address, your list of devices and your settings, so your setup follows you.</li>
-        <li>No ads, no analytics, no selling of data. <a href="privacy.html">Read the privacy policy</a>.</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ============ 7. BETA ============ -->
-  <section class="section soft" id="beta" aria-labelledby="beta-title">
-    <div class="wrap">
-      <p class="eyebrow">The beta</p>
-      <h2 id="beta-title">Free while we build it together.</h2>
-      <div class="plans">
-        <article class="plan">
-          <h3>Beta tester</h3>
-          <p class="price">Free</p>
-          <ul><li>Every feature, on every supported browser</li><li>Settings synced between your devices</li><li>A direct line to tell us what to fix</li></ul>
-        </article>
-        <article class="plan plan-accent">
-          <h3>Founding member</h3>
-          <p class="price">Optional</p>
-          <ul><li>Everything in the beta</li><li>A one-time purchase to support FEEDOM, announced with the beta</li><li>Founding member status for good</li></ul>
-        </article>
+      <div class="intro">
+        <p class="eyebrow blue">What it costs you</p>
+        <h2 class="title" id="cost-title">The feed is free.<br>You pay with your life.</h2>
       </div>
     </div>
-  </section>
-
-  <!-- ============ 8. FAQ ============ -->
-  <section class="section" aria-labelledby="faq-title">
-    <div class="wrap narrow">
-      <h2 id="faq-title">Questions</h2>
-      <details><summary>Which browsers does it work in?</summary><p>Chrome, Edge, Brave, Opera, Vivaldi and Firefox on a computer. Safari and an iPhone app are planned after the beta.</p></details>
-      <details><summary>Does FEEDOM read my messages?</summary><p>No. Chats and messages are not part of the feed and are left alone.</p></details>
-      <details><summary>Why do I need an account?</summary><p>So your settings stay the same on every device. The account holds only your email, your devices and your settings.</p></details>
-      <details><summary>Can I turn it off?</summary><p>Yes, any time, from the toolbar. Removing the extension removes everything it stored in your browser.</p></details>
+    <div class="wide">
+      <figure class="photo">
+        <img src="assets/img/family-phones.jpg" alt="A family at the dinner table in the evening, each person looking at their own phone." width="1600" height="900" loading="lazy">
+        <figcaption>Together at the table. Somewhere else in their heads.</figcaption>
+      </figure>
+    </div>
+    <div class="wrap">
+      <ul class="costs">
+        <li><h3>Friends and family.</h3><p>Dinners where everyone is somewhere else, and calls you keep putting off.</p></li>
+        <li><h3>Focus.</h3><p>Every ping breaks a thought you then have to build again. Deep work stops happening.</p></li>
+        <li><h3>Time.</h3><p>"Just a minute" becomes an hour, and the evening is gone.</p></li>
+        <li><h3>Quality of life.</h3><p>Late-night scrolling eats sleep, and endless comparison leaves you tired and low.</p></li>
+        <li><h3>Addiction.</h3><p>The urge to check comes back even when you don't want it to. You open the app without deciding to.</p></li>
+        <li><h3>Polarisation.</h3><p>Outrage spreads fastest, so you see the most extreme version of everyone you disagree with.</p></li>
+        <li><h3>Propaganda.</h3><p>Fake accounts and false stories travel furthest in feeds that reward anger.</p></li>
+        <li><h3>Consumption.</h3><p>Ads and influencers turn every scroll into a shop window you never asked to visit.</p></li>
+      </ul>
+    </div>
+    <div class="wide">
+      <figure class="photo photo-cta">
+        <img src="assets/img/friends-cafe.jpg" alt="Friends laughing together at a cafe table with their phones lying face down." width="1600" height="900" loading="lazy">
+        <figcaption><span class="photo-big">Take it back.</span>Feedom removes the tricks and keeps the good parts: your friends, the creators you chose, and the things you love to learn.</figcaption>
+      </figure>
     </div>
   </section>
 
-  <!-- ============ 9. FINAL SIGN-UP ============ -->
-  <section class="section final" aria-labelledby="final-title">
-    <div class="wrap narrow center">
-      <svg class="final-dove" viewBox="0 0 35 33" shape-rendering="crispEdges" aria-hidden="true"><use href="#logo-eye"/></svg>
-      <h2 id="final-title">Ready for a calmer feed?</h2>
-      <p class="big-lede">Join the free beta. We'll email your invite as soon as it's ready.</p>
-      <form class="wl-form" id="join-bottom" novalidate>
-          <label class="sr" for="email-bottom">Email address</label>
-          <div class="wl-row">
-            <input id="email-bottom" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Your email address" required>
-            <button class="btn" type="submit">Join the free beta</button>
+  <!-- ============ 1c. GLASS CARDS ============ -->
+  <section class="tile" aria-labelledby="glass-title">
+    <div class="wide">
+      <h2 class="sr" id="glass-title">Feedom at a glance</h2>
+      <div class="gcards">
+        <div class="gcard">
+          <div class="gcard-pic" aria-hidden="true">
+            <div class="cmd glass"><img src="assets/favicon-32.png" alt="">Hide <span class="tok">Shorts</span> on <span class="tok">YouTube</span> for <span class="tok ph">today</span></div>
+            <div class="cmd-res glass">
+              <div class="sel"><svg><use href="#i-shorts"/></svg>Hide short-form videos<span>All sites</span></div>
+              <div><svg><use href="#i-pause"/></svg>Pause Feedom for 15 minutes<span>Toolbar</span></div>
+              <div><svg><use href="#i-focus"/></svg>Start Focus mode<span>1 click</span></div>
+            </div>
           </div>
-          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <p class="wl-error" role="alert" hidden></p>
-          <p class="consent">We will only email you about the beta and the launch. Unsubscribe any time. <a href="privacy.html#waitlist">Privacy policy</a></p>
-        </form>
+          <p class="gcard-cap"><b>One click to a quieter feed.</b> Switch any filter from the toolbar, for one site or for all of them. Pause for a moment when you need to, and come back to calm.</p>
+        </div>
+        <div class="gcard alt">
+          <div class="gcard-pic" aria-hidden="true">
+            <div class="wid wid-big">
+              <div class="wl"><div><b>Today</b><strong>214</strong></div><div class="wr">posts hidden<br>1h 12m saved</div></div>
+              <div class="bars">
+                <div>9 AM<i style="height:4cqw"></i><small>18</small></div>
+                <div>11 AM<i style="height:5.4cqw"></i><small>41</small></div>
+                <div>1 PM<i style="height:5cqw"></i><small>27</small></div>
+                <div>3 PM<i style="height:3cqw"></i><small>12</small></div>
+                <div>6 PM<i style="height:6.5cqw"></i><small>66</small></div>
+                <div>9 PM<i style="height:6cqw"></i><small>50</small></div>
+              </div>
+            </div>
+            <div class="wid wid-s a"><svg><use href="#i-camoff"/></svg>Camera and mic<em>Blocked on every site</em></div>
+            <div class="wid wid-s b"><svg><use href="#i-clock"/></svg>Bedtime block<em>From 10:30 PM</em></div>
+          </div>
+          <p class="gcard-cap"><b>Your day, at a glance.</b> See how many posts Feedom kept away and how much time you got back. The numbers are counted on your device and never leave it.</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <footer class="foot">
-    <div class="wrap foot-row">
-      <span class="brand small"><svg class="brand-dove" viewBox="0 0 35 33" shape-rendering="crispEdges" aria-hidden="true"><use href="#logo-eye"/></svg><span class="brand-name">FEEDOM</span></span>
-      <p>Take back your digital freedom. &copy; 2026 FEEDOM. <a href="privacy.html">Privacy policy</a></p>
+  <!-- ============ 2. PLATFORMS ============ -->
+  <section class="tile parchment center" id="platforms" aria-labelledby="platforms-title">
+    <div class="wrap">
+      <p class="eyebrow blue">Works where you scroll</p>
+      <h2 class="title" id="platforms-title">Five feeds. One calm place.</h2>
+      <p class="lead-airy">Feedom runs quietly on the sites built to keep you there. Keep your accounts, your friends and the creators you follow. Lose the rest.</p>
+      <ul class="platforms">
+        <li><svg aria-hidden="true"><use href="#b-yt"/></svg>YouTube</li>
+        <li><svg aria-hidden="true"><use href="#b-ig"/></svg>Instagram</li>
+        <li><svg aria-hidden="true"><use href="#b-tt"/></svg>TikTok</li>
+        <li><svg aria-hidden="true"><use href="#b-fb"/></svg>Facebook</li>
+        <li><svg aria-hidden="true"><use href="#b-x"/></svg>X</li>
+      </ul>
     </div>
-  </footer>
+    <div class="wide">
+      <figure class="mac starlight" aria-label="A starlight laptop with three windows side by side: Instagram with Reels and Stories hidden, X with Trending hidden, and Feedom's settings choosing which sites each filter covers.">
+        <div class="mac-dev">
+          <div class="mac-screen" aria-hidden="true">
+            <div class="menubar">
+              <img class="mb-dove" src="assets/favicon-32.png" alt="">
+              <b>Chrome</b><span>File</span><span>Edit</span><span>View</span><span>History</span>
+              <span class="mb-right"><span class="batt"></span><svg class="mi"><use href="#i-wifi"/></svg><svg class="mi"><use href="#i-search"/></svg><svg class="mi"><use href="#i-toggles"/></svg><span>Sun Dec 6&nbsp;&nbsp;9:41</span></span>
+            </div>
+
+            <div class="win" style="left:1.6cqw; top:3.4cqw; width:40.6cqw; height:43.6cqw;">
+              <div class="win-tb">
+                <span class="lights"><i></i><i></i><i></i></span>
+                <svg class="ti"><use href="#i-chev-l"/></svg>
+                <span class="addr"><svg><use href="#i-lock-s"/></svg>instagram.com</span>
+                <span class="ext"><img src="assets/favicon-32.png" alt=""><em>38</em></span>
+              </div>
+              <div class="win-body ig">
+                <div class="ig-head"><i></i><div><b>green.corner</b><span>Plants, coffee and slow mornings</span></div></div>
+                <div class="ig-stories"><em><svg width="12" height="12" style="width:1cqw;height:1cqw"><use href="#i-stories"/></svg>Stories hidden by <b>Feedom</b></em><em><svg width="12" height="12" style="width:1cqw;height:1cqw"><use href="#i-shorts"/></svg>Reels hidden</em></div>
+                <div class="ig-grid">
+                  <img src="assets/img/plant.jpg" alt=""><img src="assets/img/coffee.jpg" alt=""><img src="assets/img/beach.jpg" alt="">
+                  <div class="reel"><div><svg><use href="#i-shorts"/></svg>Reel hidden</div></div><img src="assets/img/lake.jpg" alt="" style="object-position:left"><img src="assets/img/bread.jpg" alt="">
+                  <img src="assets/img/coffee.jpg" alt="" style="filter:hue-rotate(-12deg) saturate(.9)"><img src="assets/img/beach.jpg" alt="" style="object-position:right"><div class="reel"><div><svg><use href="#i-shorts"/></svg>Reel hidden</div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="win" style="left:43.2cqw; top:3.4cqw; width:40.6cqw; height:21cqw;">
+              <div class="win-tb">
+                <span class="lights"><i></i><i></i><i></i></span>
+                <svg class="ti"><use href="#i-chev-l"/></svg>
+                <span class="addr"><svg><use href="#i-lock-s"/></svg>x.com</span>
+                <span class="ext"><img src="assets/favicon-32.png" alt=""><em>51</em></span>
+              </div>
+              <div class="win-body xt">
+                <div class="xt-post"><i style="--av:#f2c48d"></i><div><b>Maya Lind</b> <span>@mayalind · 12m</span><p>Finished the first draft of the book. Going for a long walk now.</p></div></div>
+                <div class="xt-gone"><svg><use href="#i-trend"/></svg>Trending and 3 rage-bait posts hidden by <b>Feedom</b></div>
+                <div class="xt-post"><i style="--av:#a9c7e8"></i><div><b>City Library</b> <span>@citylib · 1h</span><p>Free coding workshop for beginners this Saturday at 10.</p></div></div>
+              </div>
+            </div>
+
+            <div class="win" style="left:43.2cqw; top:25.6cqw; width:40.6cqw; height:21.4cqw;">
+              <div class="win-tb">
+                <span class="lights"><i></i><i></i><i></i></span>
+                <span class="addr" style="max-width:20cqw"><img src="assets/favicon-32.png" alt="" style="width:1.1cqw;height:1.1cqw;border-radius:.25cqw">Feedom Settings</span>
+              </div>
+              <div class="win-body set">
+                <h4>Filter by type</h4>
+                <div class="pop-row"><div class="row-l">Hide short-form videos<span class="tags"><svg><use href="#b-yt"/></svg><svg><use href="#b-ig"/></svg><svg><use href="#b-tt"/></svg><svg><use href="#b-fb"/></svg></span></div><span class="sw"></span></div>
+                <div class="pop-row"><div class="row-l">Hide Explore and Trending<span class="tags"><svg><use href="#b-yt"/></svg><svg><use href="#b-ig"/></svg><svg><use href="#b-tt"/></svg><svg><use href="#b-fb"/></svg><svg><use href="#b-x"/></svg></span></div><span class="sw"></span></div>
+                <div class="pop-row"><div class="row-l">Hide Stories<span class="tags"><svg><use href="#b-ig"/></svg><svg><use href="#b-fb"/></svg></span></div><span class="sw"></span></div>
+              </div>
+            </div>
+
+            <div class="dock glass">
+              <span class="app a-feedom run"><img src="assets/icon-128.png" alt=""></span>
+              <span class="app a-web run"><svg><use href="#i-compass"/></svg></span>
+              <span class="app a-msg"><svg><use href="#i-bubble"/></svg></span>
+              <span class="app a-mail"><svg><use href="#i-envelope"/></svg></span>
+              <span class="app a-cal"><small>Sun</small>6</span>
+              <span class="app a-photo"><svg><use href="#i-flower"/></svg></span>
+              <span class="app a-music"><svg><use href="#i-note"/></svg></span>
+              <span class="app a-notes"><svg><use href="#i-lines"/></svg></span>
+              <span class="app a-set"><svg><use href="#i-gear"/></svg></span>
+              <span class="app-sep"></span>
+              <span class="app a-trash"><svg><use href="#i-trashcan"/></svg></span>
+            </div>
+          </div>
+          <img class="mac-bezel" src="assets/img/macbook-air-starlight.webp" alt="" width="2000" height="1211">
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ 3. WHAT IT BLOCKS (dark) ============ -->
+  <section class="tile dark" id="blocks" aria-labelledby="blocks-title">
+    <div class="wrap">
+      <div class="intro">
+        <p class="eyebrow blue">What Feedom can block</p>
+        <h2 class="title" id="blocks-title">Everything built to keep you scrolling.</h2>
+        <p class="lead-airy">Each one is a single switch. A blocked post simply disappears, and the feed closes the gap.</p>
+      </div>
+      <ul class="block-grid">
+        <li>
+          <svg class="ico" aria-hidden="true"><use href="#i-shorts"/></svg>
+          <h3>Shorts, Reels and endless swipes.</h3>
+          <p>Short videos are taken off the page. On TikTok a calm stop screen appears instead of the next video. A reel a friend sends you still plays, only the endless scroll to the next one is gone.</p>
+          <div class="where" aria-label="On YouTube, Instagram, TikTok and Facebook"><svg><use href="#b-yt"/></svg><svg><use href="#b-ig"/></svg><svg><use href="#b-tt"/></svg><svg><use href="#b-fb"/></svg></div>
+        </li>
+        <li>
+          <svg class="ico" aria-hidden="true"><use href="#i-trend"/></svg>
+          <h3>Recommendations and Trending.</h3>
+          <p>Explore, Trending and "For you" pages are hidden, so you see what you chose.</p>
+          <div class="where" aria-label="On all five sites"><svg><use href="#b-yt"/></svg><svg><use href="#b-ig"/></svg><svg><use href="#b-tt"/></svg><svg><use href="#b-fb"/></svg><svg><use href="#b-x"/></svg></div>
+        </li>
+        <li>
+          <svg class="ico" aria-hidden="true"><use href="#i-click"/></svg>
+          <h3>Clickbait.</h3>
+          <p>Headlines written only to make you click are caught and hidden before you see them.</p>
+          <div class="where" aria-label="On all five sites"><svg><use href="#b-yt"/></svg><svg><use href="#b-ig"/></svg><svg><use href="#b-tt"/></svg><svg><use href="#b-fb"/></svg><svg><use href="#b-x"/></svg></div>
+        </li>
+        <li>
+          <svg class="ico" aria-hidden="true"><use href="#i-ad"/></svg>
+          <h3>Sponsored posts.</h3>
+          <p>Ads dressed up as posts are removed from the feed.</p>
+          <div class="where" aria-label="On all five sites"><svg><use href="#b-yt"/></svg><svg><use href="#b-ig"/></svg><svg><use href="#b-tt"/></svg><svg><use href="#b-fb"/></svg><svg><use href="#b-x"/></svg></div>
+        </li>
+        <li>
+          <svg class="ico" aria-hidden="true"><use href="#i-autoplay"/></svg>
+          <h3>Autoplay and "Up next".</h3>
+          <p>The next video waits until you pick it. End screens are gone too.</p>
+          <div class="where" aria-label="On YouTube"><svg><use href="#b-yt"/></svg></div>
+        </li>
+        <li>
+          <svg class="ico" aria-hidden="true"><use href="#i-side"/></svg>
+          <h3>Sidebars.</h3>
+          <p>The busy column of suggestions next to the feed is cleared away.</p>
+          <div class="where" aria-label="On YouTube, Facebook and X"><svg><use href="#b-yt"/></svg><svg><use href="#b-fb"/></svg><svg><use href="#b-x"/></svg></div>
+        </li>
+        <li>
+          <svg class="ico" aria-hidden="true"><use href="#i-stories"/></svg>
+          <h3>Stories.</h3>
+          <p>The row of circles at the top that pulls you in for one more look.</p>
+          <div class="where" aria-label="On Instagram and Facebook"><svg><use href="#b-ig"/></svg><svg><use href="#b-fb"/></svg></div>
+        </li>
+        <li>
+          <svg class="ico" aria-hidden="true"><use href="#i-comment"/></svg>
+          <h3>Comments.</h3>
+          <p>Watch the video, skip the argument underneath it.</p>
+          <div class="where" aria-label="On YouTube, TikTok and Instagram"><svg><use href="#b-yt"/></svg><svg><use href="#b-tt"/></svg><svg><use href="#b-ig"/></svg></div>
+        </li>
+        <li>
+          <svg class="ico" aria-hidden="true"><use href="#i-live"/></svg>
+          <h3>Live videos.</h3>
+          <p>Live streams are hidden from the feed until you go looking for them.</p>
+          <div class="where" aria-label="On YouTube and TikTok"><svg><use href="#b-yt"/></svg><svg><use href="#b-tt"/></svg></div>
+        </li>
+        <li>
+          <svg class="ico" aria-hidden="true"><use href="#i-dm"/></svg>
+          <h3>Messages.</h3>
+          <p>Hide the inbox link when you want the feed without the pings.</p>
+          <div class="where" aria-label="On TikTok, Instagram, Facebook and X"><svg><use href="#b-tt"/></svg><svg><use href="#b-ig"/></svg><svg><use href="#b-fb"/></svg><svg><use href="#b-x"/></svg></div>
+        </li>
+        <li class="span-2">
+          <svg class="ico" aria-hidden="true"><use href="#i-topic"/></svg>
+          <h3>Whole topics, your words and accounts.</h3>
+          <p>Block news, politics or anything else you are tired of, or show only the topics you love. Add words a post must never mention, and accounts to always hide or always show.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 4. TOPICS ============ -->
+  <section class="tile parchment" aria-labelledby="topics-title">
+    <div class="wrap">
+      <div class="intro">
+        <p class="eyebrow blue">Filter by topic</p>
+        <h2 class="title" id="topics-title">Block what drains you.<br>Keep what feeds you.</h2>
+        <p class="lead-airy">29 everyday topics and 16 sensitive ones. Every post is read on your device and sorted before it reaches your screen. If Feedom gets one wrong, correct it in two clicks and it learns.</p>
+      </div>
+      <ul class="chip-cloud" aria-label="Example topic choices">
+        <li class="off">News</li><li class="off">Politics</li><li class="on">Science</li><li>Sports</li><li class="on">Food &amp; Cooking</li>
+        <li class="off">Celebrity &amp; Gossip</li><li class="on">Animals &amp; Nature</li><li>Gaming</li><li class="on">Music</li><li>Comedy</li>
+        <li class="off">Rage bait</li><li>Health &amp; Wellbeing</li><li class="on">Podcasts &amp; Talk</li><li>Beauty &amp; Fashion</li><li class="off">Gambling</li>
+        <li>Fitness</li><li class="on">Learning</li><li>Kids &amp; Cartoons</li><li class="off">Shopping</li><li class="on">Travel</li>
+      </ul>
+      <div class="modes">
+        <div class="mode"><h3>Block these.</h3><p>Pick the topics you never want to see. Everything else stays as it was.</p></div>
+        <div class="mode"><h3>Show only these.</h3><p>Turn the feed around: only the topics you choose come through. Sensitive topics stay hidden unless you pick them.</p></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ 4b. POLITICS AND VIOLENCE EXAMPLE ============ -->
+  <section class="tile" id="example" aria-labelledby="example-title">
+    <div class="wide">
+      <div class="split">
+        <div class="split-text">
+          <p class="eyebrow blue">For example</p>
+          <h2 class="title" id="example-title">No politics.<br>No violence.<br>Two switches.</h2>
+          <p class="lead-airy left">Tired of election fights and street-fight clips? Switch both topics off. Feedom checks every post as the page loads and the ones about politics or violence never appear. Everything else stays exactly where it was.</p>
+          <ul class="toggles" aria-label="Example settings">
+            <li><span>Hide politics</span><span class="sw-big" aria-label="On"></span></li>
+            <li><span>Hide violence</span><span class="sw-big" aria-label="On"></span></li>
+            <li><span>Hide news</span><span class="sw-big off" aria-label="Off"></span></li>
+            <li><span>Hide science</span><span class="sw-big off" aria-label="Off"></span></li>
+          </ul>
+        </div>
+        <div class="feedcard" aria-label="A video feed after Feedom: two posts about politics and violence are hidden, a science video and a cooking video stay.">
+          <div class="fc-bar"><span class="lights"><i></i><i></i><i></i></span><span class="fc-addr">youtube.com</span></div>
+          <div class="fc-post">
+            <img src="assets/img/night.jpg" alt="" width="640" height="360" loading="lazy">
+            <div><b>Why the winter sky has more stars</b><small>Star Guide &middot; 4 hours ago</small></div>
+          </div>
+          <div class="fc-hidden"><svg aria-hidden="true"><use href="#i-hidden"/></svg><span>Post hidden by Feedom</span><em>Politics</em></div>
+          <div class="fc-post">
+            <img src="assets/img/bread.jpg" alt="" width="640" height="360" loading="lazy">
+            <div><b>Sunday bread, step by step</b><small>Slow Kitchen &middot; 5 days ago</small></div>
+          </div>
+          <div class="fc-hidden"><svg aria-hidden="true"><use href="#i-hidden"/></svg><span>Post hidden by Feedom</span><em>Violence</em></div>
+          <div class="fc-post">
+            <img src="assets/img/lake.jpg" alt="" width="640" height="360" loading="lazy">
+            <div><b>A quiet hike above the lake</b><small>Anna W. &middot; 1 week ago</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4c. HOW IT READS A POST, AND HOW YOU TEACH IT ============ -->
+  <section class="tile parchment" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="intro">
+        <p class="eyebrow blue">How it works</p>
+        <h2 class="title" id="how-title">It reads every post.<br>On your device.</h2>
+        <p class="lead-airy">Before a post reaches your screen, Feedom sorts it into a topic. Nothing is sent anywhere: the checks and the small picture model run inside your browser.</p>
+      </div>
+      <ol class="steps">
+        <li><span class="step-n">1</span><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><h3>Your rules first.</h3><p>Accounts you always hide or always show, and words a post must never mention, decide at once.</p></li>
+        <li><span class="step-n">2</span><svg class="ico" aria-hidden="true"><use href="#i-words"/></svg><h3>It reads the words.</h3><p>The title, caption and account name are scored against about 3,000 weighted words and phrases, in English, Slovak and Czech.</p></li>
+        <li><span class="step-n">3</span><svg class="ico" aria-hidden="true"><use href="#i-camera"/></svg><h3>It looks at the picture.</h3><p>A vision model built into Feedom compares the thumbnail with every topic. In Chrome, Edge and Brave today.</p></li>
+        <li><span class="step-n">4</span><svg class="ico" aria-hidden="true"><use href="#i-teach"/></svg><h3>It checks your examples.</h3><p>Posts you corrected before win over everything else, so your teaching always counts.</p></li>
+      </ol>
+
+      <div class="teach">
+        <div class="teach-text">
+          <p class="eyebrow blue">Teach it</p>
+          <h3 class="teach-title">Wrong call? Two clicks and it learns.</h3>
+          <p>Open Activity, find the post and press "Wrong topic". Pick what it is really about. Feedom keeps up to 300 of your examples on this device and uses them for the next posts:</p>
+          <ul class="ticks">
+            <li>the same post, every time it comes back,</li>
+            <li>titles that are almost the same,</li>
+            <li>pictures that look like the one you taught,</li>
+            <li>an account you taught twice for the same topic.</li>
+          </ul>
+          <p class="muted-small">Your examples never leave your device and you can remove any of them.</p>
+        </div>
+        <div class="teach-card" aria-label="The Wrong topic picker: a post sorted as Gaming is moved to Science.">
+          <div class="tc-post">
+            <img src="assets/img/night.jpg" alt="" width="640" height="360" loading="lazy">
+            <div><b>Night sky in December</b><small>Sorted as <s>Gaming</s></small></div>
+          </div>
+          <p class="tc-q">What is this post really about?</p>
+          <div class="tc-chips"><span>Learning</span><span class="on">Science</span><span>Travel</span><span>Animals &amp; Nature</span><span>Gaming</span><span>Music</span></div>
+          <div class="tc-done"><svg aria-hidden="true"><use href="#i-teach"/></svg>Got it. Posts like this are Science from now on.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4d. KIDS: SAFE FOR KIDS + CARTOONS MODE ============ -->
+  <section class="tile" id="kids" aria-labelledby="kids-title">
+    <div class="wrap">
+      <div class="intro">
+        <p class="eyebrow blue">Safe for kids</p>
+        <h2 class="title" id="kids-title">Cartoons on.<br>Everything else off.</h2>
+        <p class="lead-airy">Hand over the laptop without worrying what comes next. Two switches turn any browser into a calm place for children.</p>
+      </div>
+    </div>
+    <div class="wide">
+      <figure class="photo">
+        <img src="assets/img/kids-sofa.jpg" alt="A parent and a small child on a sofa, smiling at a cartoon on a laptop." width="1600" height="900" loading="lazy">
+      </figure>
+    </div>
+    <div class="wrap">
+      <div class="kids-two">
+        <div class="kid-card">
+          <span class="kid-n">Switch 1</span>
+          <h3>Safe for kids.</h3>
+          <p>Hides every sensitive topic and gambling, plus ads, clickbait, comments, live videos, messages and Explore. Turns on YouTube Restricted Mode and keeps posts hidden when they can't be checked.</p>
+        </div>
+        <div class="kid-card">
+          <span class="kid-n">Switch 2</span>
+          <h3>Cartoons mode.</h3>
+          <p>Only Kids &amp; Cartoons, strictly. Suggestions, autoplay, comments, ads and clickbait are off, and the YouTube home page opens a cartoons search. Your own setup comes back when you stop it.</p>
+        </div>
+      </div>
+      <ul class="cartoons" aria-label="What a child sees in Cartoons mode">
+        <li><img src="assets/img/cartoon-fox.jpg" alt="" width="640" height="360" loading="lazy"><b>Fox and Bird's big picnic</b><small>Kids &amp; Cartoons</small></li>
+        <li><img src="assets/img/cartoon-robot.jpg" alt="" width="640" height="360" loading="lazy"><b>Robo and Pup fly to the rings</b><small>Kids &amp; Cartoons</small></li>
+        <li><img src="assets/img/cartoon-dino.jpg" alt="" width="640" height="360" loading="lazy"><b>Counting apples with Dino</b><small>Kids &amp; Cartoons</small></li>
+      </ul>
+      <p class="kids-lock"><svg aria-hidden="true"><use href="#i-lock"/></svg>Add a lock password and the settings stay as you set them.</p>
+    </div>
+  </section>
+
+  <!-- ============ 5. CAMERA AND MIC SHIELD (black) ============ -->
+  <section class="tile black center" aria-labelledby="shield-title">
+    <div class="wrap">
+      <div class="shield-art"><svg aria-hidden="true"><use href="#i-camoff"/></svg></div>
+      <p class="eyebrow blue">Camera and mic shield</p>
+      <h2 class="title" id="shield-title">No website sees you<br>unless you say so.</h2>
+      <p class="lead-airy">One switch stops every website from using your camera and microphone. A site you allowed before is refused too, and a page cannot get around it.</p>
+      <div class="shield-points">
+        <div><h3>Every site at once.</h3><p>In Chrome, Edge and Brave the browser itself does the blocking, for all websites.</p></div>
+        <div><h3>A record, if you want one.</h3><p>See which site asked for the camera, the mic or your screen, and what happened.</p></div>
+        <div><h3>Safari and Firefox too.</h3><p>Where a browser keeps this switch for itself, Feedom walks you through its own setting.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. FEATURES (utility cards) ============ -->
+  <section class="tile parchment" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="intro">
+        <p class="eyebrow blue">Features</p>
+        <h2 class="title" id="features-title">Small tools. Big hours back.</h2>
+      </div>
+      <ul class="cards">
+        <li class="card"><svg class="ico" aria-hidden="true"><use href="#i-scroll"/></svg><h3>Scroll stop</h3><p>A gentle nudge after a number of posts, then a short break screen, so an hour doesn't slip away.</p></li>
+        <li class="card"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg><h3>Weekly blocks</h3><p>Close the sites in the mornings, at work or at bedtime. Whatever your week looks like.</p></li>
+        <li class="card"><svg class="ico" aria-hidden="true"><use href="#i-focus"/></svg><h3>Focus mode</h3><p>For work and study: only Learning, Coding, Tech, Finance and Science get through, on every site.</p></li>
+        <li class="card"><svg class="ico" aria-hidden="true"><use href="#i-sets"/></svg><h3>Start in one click</h3><p>Calm feed, Focus or Safe for kids set your topics and filters at once. Adjust from there.</p></li>
+        <li class="card"><svg class="ico" aria-hidden="true"><use href="#i-teach"/></svg><h3>Learns from you</h3><p>Tap "Wrong topic" on any post. Feedom remembers and sorts the next one better.</p></li>
+        <li class="card"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><h3>Lock settings</h3><p>Add a password for a shared or a child's browser, so the filters stay as you set them.</p></li>
+        <li class="card"><svg class="ico" aria-hidden="true"><use href="#i-sync"/></svg><h3>Same setup everywhere</h3><p>Your topics, filters, blocks and breaks follow you to every browser you sign in to.</p></li>
+        <li class="card"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg><h3>Your week, in numbers</h3><p>How many posts were checked and hidden, by topic and by site. It never leaves your device.</p></li>
+        <li class="card"><svg class="ico" aria-hidden="true"><use href="#i-hidden"/></svg><h3>Show it anyway</h3><p>Curious what was hidden? Open the list and bring back any post with one click.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 7. COMPARE PLATFORMS ============ -->
+  <section class="tile" id="compare" aria-labelledby="compare-title">
+    <div class="wrap">
+      <div class="intro">
+        <p class="eyebrow blue">Compare platforms</p>
+        <h2 class="title" id="compare-title">What Feedom blocks, site by site.</h2>
+      </div>
+      <div class="compare-wrap">
+        <table class="compare">
+          <thead>
+            <tr>
+              <th scope="col"><span class="sr">Filter</span></th>
+              <th scope="col"><svg aria-hidden="true"><use href="#b-yt"/></svg><span class="pn">YouTube</span></th>
+              <th scope="col"><svg aria-hidden="true"><use href="#b-ig"/></svg><span class="pn">Instagram</span></th>
+              <th scope="col"><svg aria-hidden="true"><use href="#b-tt"/></svg><span class="pn">TikTok</span></th>
+              <th scope="col"><svg aria-hidden="true"><use href="#b-fb"/></svg><span class="pn">Facebook</span></th>
+              <th scope="col"><svg aria-hidden="true"><use href="#b-x"/></svg><span class="pn">X</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Topics, words and accounts</th><td class="yes"><span class="sr">Yes</span></td><td class="yes"><span class="sr">Yes</span></td><td class="yes"><span class="sr">Yes</span></td><td class="yes"><span class="sr">Yes</span></td><td class="yes"><span class="sr">Yes</span></td></tr>
+            <tr><th scope="row">Short videos</th><td class="yes"><span class="sr">Yes</span></td><td class="yes"><span class="sr">Yes</span></td><td class="yes"><span class="sr">Yes, as a stop screen</span></td><td class="yes"><span class="sr">Yes</span></td><td class="no"><span class="sr">No</span></td></tr>
+            <tr><th scope="row">Explore and Trending</th><td class="yes"><span class="sr">Yes</span></td><td class="yes"><span class="sr">Yes</span></td><td class="yes"><span class="sr">Yes</span></td><td class="yes"><span class="sr">Yes</span></td><td class="yes"><span class="sr">Yes</span></td></tr>
+            <tr><th scope="row">Focus mode</th><td class="yes"><span class="sr">Yes</span></td><td class="yes"><span class="sr">Yes</span></td><td class="yes"><span class="sr">Yes</span></td><td class="yes"><span class="sr">Yes</span></td><td class="yes"><span class="sr">Yes</span></td></tr>
+            <tr><th scope="row">Clickbait</th><td class="yes"><span class="sr">Yes</span></td><td class="yes"><span class="sr">Yes</span></td><td class="yes"><span class="sr">Yes</span></td><td class="yes"><span class="sr">Yes</span></td><td class="yes"><span class="sr">Yes</span></td></tr>
+            <tr><th scope="row">Sponsored posts</th><td class="yes"><span class="sr">Yes</span></td><td class="yes"><span class="sr">Yes</span></td><td class="yes"><span class="sr">Yes</span></td><td class="yes"><span class="sr">Yes</span></td><td class="yes"><span class="sr">Yes</span></td></tr>
+            <tr><th scope="row">Sidebar</th><td class="yes"><span class="sr">Yes</span></td><td class="no"><span class="sr">No</span></td><td class="no"><span class="sr">No</span></td><td class="yes"><span class="sr">Yes</span></td><td class="yes"><span class="sr">Yes</span></td></tr>
+            <tr><th scope="row">Stories</th><td class="no"><span class="sr">No</span></td><td class="yes"><span class="sr">Yes</span></td><td class="no"><span class="sr">No</span></td><td class="yes"><span class="sr">Yes</span></td><td class="no"><span class="sr">No</span></td></tr>
+            <tr><th scope="row">Comments</th><td class="yes"><span class="sr">Yes</span></td><td class="yes"><span class="sr">Yes</span></td><td class="yes"><span class="sr">Yes</span></td><td class="no"><span class="sr">No</span></td><td class="no"><span class="sr">No</span></td></tr>
+            <tr><th scope="row">Live videos</th><td class="yes"><span class="sr">Yes</span></td><td class="no"><span class="sr">No</span></td><td class="yes"><span class="sr">Yes</span></td><td class="no"><span class="sr">No</span></td><td class="no"><span class="sr">No</span></td></tr>
+            <tr><th scope="row">Messages</th><td class="no"><span class="sr">No</span></td><td class="yes"><span class="sr">Yes</span></td><td class="yes"><span class="sr">Yes</span></td><td class="yes"><span class="sr">Yes</span></td><td class="yes"><span class="sr">Yes</span></td></tr>
+            <tr><th scope="row">Autoplay, Up next, Restricted Mode</th><td class="yes"><span class="sr">Yes</span></td><td class="no"><span class="sr">No</span></td><td class="no"><span class="sr">No</span></td><td class="no"><span class="sr">No</span></td><td class="no"><span class="sr">No</span></td></tr>
+            <tr><th scope="row">Scroll stop and Weekly blocks</th><td class="yes"><span class="sr">Yes</span></td><td class="yes"><span class="sr">Yes</span></td><td class="yes"><span class="sr">Yes</span></td><td class="yes"><span class="sr">Yes</span></td><td class="yes"><span class="sr">Yes</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="compare-note">A dash means the site has no such feature to hide (X has no short-video feed, for example), or it is not built yet.</p>
+    </div>
+  </section>
+
+  <!-- ============ 8. PRIVACY ============ -->
+  <section class="tile parchment center" id="privacy" aria-labelledby="privacy-title">
+    <div class="wrap">
+      <p class="eyebrow blue">Private by design</p>
+      <h2 class="title" id="privacy-title">What you see stays on your device.</h2>
+      <div class="privacy-grid">
+        <div><h3>Checked on your device.</h3><p>Posts, pictures and your activity are sorted right in your browser. They are never sent to us.</p></div>
+        <div><h3>An account that knows little.</h3><p>Your free account keeps only your email address, your list of devices and your settings.</p></div>
+        <div><h3>No ads. No tracking.</h3><p>No analytics, no selling of data. <a href="privacy.html">Read the privacy policy</a></p></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ 8b. IPHONE: COMING 2027 ============ -->
+  <section class="tile black" id="iphone" aria-labelledby="iphone-title">
+    <div class="wide">
+      <div class="split">
+        <div class="split-text">
+          <p class="eyebrow blue">Feedom for iPhone</p>
+          <h2 class="title" id="iphone-title">Your phone is next.<br>Coming in 2027.</h2>
+          <p class="lead-airy left dim">The same calm feed, in your pocket. Your topics, filters and blocks will follow you from your browser to your iPhone with the same account.</p>
+          <p class="cta-row"><a class="btn" href="#join">Join the beta to hear first</a></p>
+        </div>
+        <figure class="phone" aria-label="An iPhone showing an Instagram feed with Reels and Stories hidden by Feedom.">
+          <div class="phone-dev">
+            <div class="phone-screen" aria-hidden="true">
+              <div class="ph-status"><b>9:41</b><span class="ph-icons"><svg><use href="#i-wifi"/></svg><span class="batt"></span></span></div>
+              <div class="ph-head"><b>green.corner</b><span class="ph-badge"><img src="assets/favicon-32.png" alt="">Feedom on</span></div>
+              <div class="ph-note"><svg><use href="#i-hidden"/></svg>Stories and Reels hidden by <b>Feedom</b></div>
+              <img class="ph-photo" src="assets/img/plant.jpg" alt="">
+              <div class="ph-meta"><b>green.corner</b> New leaf this morning.</div>
+              <img class="ph-photo" src="assets/img/coffee.jpg" alt="">
+            </div>
+            <img class="phone-bezel" src="assets/img/iphone-16-pro.webp" alt="" width="654" height="1355" loading="lazy">
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 9. DOWNLOAD ============ -->
+  <section class="tile" id="download" aria-labelledby="download-title">
+    <div class="wrap">
+      <div class="intro">
+        <p class="eyebrow blue">Download</p>
+        <h2 class="title" id="download-title">Add Feedom to your browser.</h2>
+        <p class="lead-airy" id="download-lede">The store links open with the beta. Join the list and we'll email yours.</p>
+      </div>
+      <!-- Store links: set them in site.js (CONFIG.stores). Empty means "Coming with the beta". -->
+      <div class="stores">
+        <a class="store is-soon" data-store="chrome" href="#join" aria-disabled="true"><svg aria-hidden="true"><use href="#b-chrome"/></svg><span class="store-name">Chrome</span><span class="store-note">Also Brave, Opera, Vivaldi</span><span class="store-go"></span></a>
+        <a class="store is-soon" data-store="edge" href="#join" aria-disabled="true"><svg aria-hidden="true"><use href="#i-edge"/></svg><span class="store-name">Microsoft Edge</span><span class="store-note">Edge Add-ons</span><span class="store-go"></span></a>
+        <a class="store is-soon" data-store="firefox" href="#join" aria-disabled="true"><svg aria-hidden="true"><use href="#b-firefox"/></svg><span class="store-name">Firefox</span><span class="store-note">Firefox Add-ons</span><span class="store-go"></span></a>
+        <a class="store is-testing" data-store="safari" href="#join" aria-disabled="true"><svg aria-hidden="true"><use href="#i-safari"/></svg><span class="store-name">Safari</span><span class="store-note">Mac</span><span class="store-go"></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 10. PRICING ============ -->
+  <!-- Plans mirror extension/src/background/config.js (PAYMENTS). Prices and links: CONFIG.plans in site.js. -->
+  <section class="tile parchment" id="pricing" aria-labelledby="pricing-title">
+    <div class="wrap">
+      <div class="intro">
+        <p class="eyebrow blue">Pricing</p>
+        <h2 class="title" id="pricing-title">Free to start.<br>Full control when you want it.</h2>
+        <p class="lead-airy" id="pricing-lede">Every paid feature is yours to try free for 7 days. No card needed to start.</p>
+      </div>
+      <div class="plans three">
+        <article class="plan" data-plan="free">
+          <h3>Free</h3>
+          <p class="price">$0</p>
+          <p class="price-note">For as long as you like.</p>
+          <ul>
+            <li>All five sites</li>
+            <li>Block or show only the topics you choose</li>
+            <li>Shorts, Reels, recommendations, clickbait and ads removed</li>
+            <li>Sidebars, Stories, comments, live videos and messages hidden</li>
+            <li>Settings synced between your browsers</li>
+          </ul>
+          <p class="plan-cta"><a class="btn btn-ghost" href="#download">Get Feedom</a></p>
+        </article>
+        <article class="plan" data-plan="monthly">
+          <h3>Monthly</h3>
+          <p class="price"><span data-price="monthly">$4.99</span></p>
+          <p class="price-note" data-per="monthly">a month</p>
+          <ul>
+            <li>Everything in Free</li>
+            <li>Camera and mic shield</li>
+            <li>Scroll stop and Weekly blocks</li>
+            <li>Focus mode</li>
+            <li>Your words and accounts</li>
+            <li>Picture check and YouTube Restricted Mode</li>
+            <li>Cancel any time</li>
+          </ul>
+          <p class="plan-cta"><a class="btn" data-buy="monthly" href="#download">Start 7 days free</a></p>
+        </article>
+        <article class="plan" data-plan="founding">
+          <h3>Lifetime</h3>
+          <p class="price"><span data-price="founding">$78</span></p>
+          <p class="price-note" data-per="founding">once, yours for good</p>
+          <ul>
+            <li>Everything in Monthly</li>
+            <li>Pay once, no subscription</li>
+            <li>Every future update included</li>
+            <li>Helps us build what comes next</li>
+          </ul>
+          <p class="plan-cta"><a class="btn" data-buy="founding" href="#download">Get lifetime</a></p>
+        </article>
+      </div>
+      <p class="plans-note">You pay inside Feedom (Settings, Account) through ExtensionPay, with Stripe taking the card. We never see your card details. Use the same email on every browser and your plan follows you.</p>
+    </div>
+  </section>
+
+  <!-- ============ 11. FAQ ============ -->
+  <section class="tile" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="intro"><h2 class="title" id="faq-title">Questions? Answers.</h2></div>
+      <div class="faq">
+        <details><summary>Which browsers does Feedom work in?</summary><p>Chrome, Edge, Brave, Opera, Vivaldi and Firefox on a computer. Safari on Mac is in final testing and comes with the launch. The iPhone version follows in 2027.</p></details>
+        <details><summary>Does Feedom read my messages?</summary><p>No. Chats and messages are not part of the feed and are left alone. Feedom can only hide the link to your inbox, if you ask it to.</p></details>
+        <details><summary>Does it change what the sites recommend to me?</summary><p>No site lets anyone change its recommendations from outside. Feedom hides what doesn't fit your choices, so you never see it.</p></details>
+        <details><summary>What is free and what is paid?</summary><p>Filtering by topic and removing Shorts, Reels, recommendations, clickbait, ads, sidebars, Stories, comments, live videos and messages is free on all five sites. The Camera and mic shield, Scroll stop, Weekly blocks, Focus mode, your own words and accounts, the picture check and YouTube Restricted Mode come with Monthly ($4.99 a month) or Lifetime ($78 once). You can try them free for 7 days.</p></details>
+        <details><summary>Why do I need an account?</summary><p>So your settings stay the same on every device. The account holds only your email, your devices and your settings.</p></details>
+        <details><summary>Can I turn it off?</summary><p>Yes, any time, from the toolbar. Removing the extension removes everything it stored in your browser.</p></details>
+        <details><summary>Is it good for kids?</summary><p>Yes. Start from "Safe for kids", or switch on Cartoons mode so only cartoons come through. Then lock the settings with a password so they stay that way.</p></details>
+        <details><summary>How does Feedom know a post is about politics or violence?</summary><p>It reads the title, caption and account name and scores them against word lists for each topic. In Chrome, Edge and Brave a small picture model built into Feedom also looks at the thumbnail. Your own rules and the examples you taught come first. All of it runs in your browser.</p></details>
+        <details><summary>Is there a phone app?</summary><p>Feedom for iPhone is coming in 2027. Join the beta list and we will tell you first.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 12. FINAL SIGN-UP (dark) ============ -->
+  <section class="tile dark center" aria-labelledby="final-title">
+    <div class="wrap">
+      <svg class="dove final-dove" viewBox="0 0 35 33" aria-hidden="true"><use href="#dove"/></svg>
+      <h2 class="title" id="final-title">Ready for a calmer feed?</h2>
+      <p class="lead-airy">Join the free beta. We'll email your invite as soon as it's ready.</p>
+      <form class="wl-form" id="join" novalidate>
+        <label class="sr" for="email-join">Email address</label>
+        <div class="wl-row">
+          <input id="email-join" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Your email address" required>
+          <button class="btn" type="submit">Join the free beta</button>
+        </div>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="wl-error" role="alert" hidden></p>
+        <p class="consent">We will only email you about the beta and the launch. Unsubscribe any time. <a href="privacy.html#waitlist">Privacy policy</a></p>
+      </form>
+    </div>
+  </section>
 </main>
 
 <!-- ============ PART 2: CONFIRMATION SCREEN + 5-QUESTION SURVEY ============ -->
 <main id="confirm" class="screen" hidden tabindex="-1" aria-labelledby="confirm-title">
-  <div class="wrap narrow">
-    <svg class="confirm-eye" viewBox="0 0 35 33" shape-rendering="crispEdges" aria-hidden="true"><use href="#logo-eye"/></svg>
-    <h1 id="confirm-title">You're on the list. Thank you.</h1>
-    <p class="lede">Your place in the FEEDOM beta is saved. Five short questions help us build the right thing. It takes about 30 seconds, and every answer is optional.</p>
+  <div class="wrap">
+    <svg class="dove screen-dove" viewBox="0 0 35 33" aria-hidden="true"><use href="#dove"/></svg>
+    <h1 id="confirm-title">You're on the list.<br>Thank you.</h1>
+    <p class="lead-airy">Your place in the Feedom beta is saved. Five short questions help us build the right thing. It takes about 30 seconds, and every answer is optional.</p>
 
     <form id="survey" novalidate>
       <fieldset class="q" data-q="situation">
@@ -249,7 +887,7 @@
       </fieldset>
 
       <fieldset class="q" data-q="result">
-        <legend><span class="qn">2</span> What is the #1 result you want from using FEEDOM? <em>Choose one</em></legend>
+        <legend><span class="qn">2</span> What is the #1 result you want from using Feedom? <em>Choose one</em></legend>
         <label class="opt"><input type="radio" name="result" value="reclaim-hours"><span>Reclaim 1 to 2+ hours of wasted screen time every day</span></label>
         <label class="opt"><input type="radio" name="result" value="focus-sleep-mental-health"><span>Improve focus, sleep, and mental health (less anxiety and outrage)</span></label>
         <label class="opt"><input type="radio" name="result" value="stay-connected-no-short-video"><span>Stay connected with real friends/updates without falling into short form video traps</span></label>
@@ -274,7 +912,7 @@
       </fieldset>
 
       <fieldset class="q" data-q="price">
-        <legend><span class="qn">5</span> Once FEEDOM launches, what would you gladly pay to keep your feeds calm and under your control? <em>Choose one</em></legend>
+        <legend><span class="qn">5</span> Once Feedom launches, what would you gladly pay to keep your feeds calm and under your control? <em>Choose one</em></legend>
         <label class="opt"><input type="radio" name="price" value="free-only"><span>$0, I will only use a free version</span></label>
         <label class="opt"><input type="radio" name="price" value="3-5-month"><span>$3 to $5 / month (less than one coffee a month)</span></label>
         <label class="opt"><input type="radio" name="price" value="9-12-month"><span>$9 to $12 / month for full multiplatform control</span></label>
@@ -282,21 +920,46 @@
       </fieldset>
 
       <p class="wl-error" role="alert" hidden></p>
-      <button class="btn btn-wide" type="submit">Send my answers</button>
+      <button class="btn" type="submit">Send my answers</button>
     </form>
   </div>
 </main>
 
 <!-- ============ FINAL THANK-YOU ============ -->
-<main id="thanks" class="screen" hidden tabindex="-1" aria-labelledby="thanks-title">
-  <div class="wrap narrow">
-    <svg class="confirm-eye" viewBox="0 0 35 33" shape-rendering="crispEdges" aria-hidden="true"><use href="#logo-eye"/></svg>
-    <h1 id="thanks-title">Thank you. See you soon.</h1>
-    <p class="lede">We'll email your beta invite when it's ready. If a friend could use a calmer feed too, share FEEDOM with them.</p>
-    <p><button class="btn" type="button" id="share-btn">Share FEEDOM with a friend</button> <span class="share-note" id="share-note" role="status"></span></p>
+<main id="thanks" class="screen center" hidden tabindex="-1" aria-labelledby="thanks-title">
+  <div class="wrap">
+    <svg class="dove screen-dove" viewBox="0 0 35 33" aria-hidden="true"><use href="#dove"/></svg>
+    <h1 id="thanks-title">Thank you.<br>See you soon.</h1>
+    <p class="lead-airy">We'll email your beta invite when it's ready. If a friend could use a calmer feed too, share Feedom with them.</p>
+    <div class="ctas"><button class="btn" type="button" id="share-btn">Share Feedom with a friend</button></div>
+    <span class="share-note" id="share-note" role="status"></span>
   </div>
 </main>
 
-<script src="waitlist.js"></script>
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-cols">
+      <div><h4>Feedom</h4><ul><li><a href="#why">Why Feedom</a></li><li><a href="#blocks">What it blocks</a></li><li><a href="#how">How it works</a></li><li><a href="#kids">Kids</a></li><li><a href="#compare">Compare platforms</a></li></ul></div>
+      <div><h4>Get it</h4><ul><li><a href="#download">Download</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#join">Join the beta</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of use</a></li><li><a href="gdpr.html">GDPR</a></li><li><button class="linkish" type="button" data-cookie-open>Cookie settings</button></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="#faq">Questions</a></li><li><a href="mailto:torchoffeedom@gmail.com">Contact us</a></li></ul></div>
+    </div>
+    <div class="foot-legal"><span>Copyright &copy; 2026 Feedom. Take back your digital freedom.</span><span><a href="privacy.html">Privacy</a> &nbsp;|&nbsp; <a href="terms.html">Terms</a> &nbsp;|&nbsp; <a href="gdpr.html">GDPR</a> &nbsp;|&nbsp; <a href="mailto:torchoffeedom@gmail.com">torchoffeedom@gmail.com</a></span></div>
+  </div>
+</footer>
+
+<!-- ============ COOKIE NOTICE (EU) ============ -->
+<div class="cookie" id="cookie" role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-text" hidden>
+  <h2 id="cookie-title">Your privacy</h2>
+  <p id="cookie-text">feedom.world uses no advertising, tracking or analytics cookies. We keep only what the site needs to work, such as this choice, in your browser. <a href="privacy.html#cookies">Learn more</a></p>
+  <div class="cookie-btns">
+    <button class="btn btn-ghost-solid" type="button" data-cookie="essential">Only essential</button>
+    <button class="btn" type="button" data-cookie="all">Accept</button>
+  </div>
+</div>
+
+<script src="site.js"></script>
+<script src="cookie.js"></script>
 </body>
 </html>

@@ -3,50 +3,69 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FEEDOM: privacy policy</title>
-  <meta name="description" content="What FEEDOM stores, what stays on your device, and your rights.">
+  <title>Feedom: privacy policy</title>
+  <meta name="description" content="What Feedom stores, what stays on your device, and your rights.">
+  <meta name="theme-color" content="#000000">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="128x128" href="assets/icon-128.png">
   <link rel="apple-touch-icon" href="assets/icon-128.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="site.css">
 </head>
 <body>
+<nav class="gnav" aria-label="Feedom">
+  <div class="wide gnav-in">
+    <a class="gnav-home" href="./" aria-label="Feedom home"><img class="dove" src="assets/logo-dove-light.svg" alt="" width="35" height="33"></a>
+    <a href="./">Back to Feedom</a>
+  </div>
+</nav>
+<main class="doc">
 <div class="wrap">
-  <header><a href="./"><picture><source srcset="assets/logo-dove-light.svg" media="(prefers-color-scheme: dark)"><img src="assets/logo-dove.svg" alt="" width="35" height="33" style="image-rendering:pixelated"></picture><span class="wm"><span class="shield">FEEDOM</span></span></a></header>
-
   <h1>Privacy policy</h1>
-  <p class="muted">Last updated: 20 November 2026. This is a draft written for the first release and will be reviewed before the extension is published in the stores.</p>
+  <p class="muted">Last updated: 6 December 2026.</p>
 
   <h2>Who is responsible</h2>
-  <p>FEEDOM, based in Slovakia, makes and runs this website and the FEEDOM extension (the "controller" under the GDPR). Contact: <a href="mailto:torchoffeedom@gmail.com">torchoffeedom@gmail.com</a>.</p>
+  <p>Feedom makes and runs this website and the Feedom extension, and is the "controller" of your personal data under the GDPR. Contact: <a href="mailto:torchoffeedom@gmail.com">torchoffeedom@gmail.com</a>. Your rights under the GDPR are set out on our <a href="gdpr.html">GDPR page</a>.</p>
 
   <h2>The short version</h2>
-  <div class="card">
+  <div class="box">
     <ul>
       <li>The check of posts runs <strong>on your device</strong>. Titles, channel names, pictures and your activity are <strong>never sent to us</strong>.</li>
-      <li>FEEDOM needs an account to switch on. The account stores your <strong>email address</strong>, a <strong>list of your devices</strong> and your <strong>settings</strong>. Nothing else.</li>
+      <li>Feedom needs an account to switch on. The account stores your <strong>email address</strong>, a <strong>list of your devices</strong> and your <strong>settings</strong>. Nothing else.</li>
       <li>We do not sell data, show ads, or use analytics or tracking.</li>
-      <li>You can delete your account, and everything stored with it, from inside FEEDOM at any time.</li>
+      <li>If you buy the paid plan, the payment is handled by <strong>ExtensionPay</strong> and <strong>Stripe</strong>. We never see your card details.</li>
+      <li>You can delete your account, and everything stored with it, from inside Feedom at any time.</li>
     </ul>
   </div>
 
   <h2 id="waitlist">The waitlist</h2>
-  <p>If you join the FEEDOM waitlist on this website, we store your <strong>email address</strong>, the date, which link you came from (for example a post or the site itself), and, if you answer them, your <strong>answers to the five survey questions</strong> (your situation, the result you want, what frustrates you, what you have tried, and what you would pay). Nothing else: no name, no IP address, no device details.</p>
+  <p>If you join the Feedom waitlist on this website, we store your <strong>email address</strong>, the date, which link you came from (for example a post or the site itself), and, if you answer them, your <strong>answers to the five survey questions</strong> (your situation, the result you want, what frustrates you, what you have tried, and what you would pay). Nothing else: no name, no IP address, no device details.</p>
   <ul>
-    <li><strong>Why:</strong> to tell you when FEEDOM launches, to send your beta invite, and to learn what people need so we can build it.</li>
-    <li><strong>Legal basis:</strong> your consent, given when you press "Join the Founding Waitlist". You can withdraw it at any time.</li>
+    <li><strong>Why:</strong> to tell you when Feedom launches, to send your beta invite, and to learn what people need so we can build it.</li>
+    <li><strong>Legal basis:</strong> your consent, given when you press "Join the free beta". You can withdraw it at any time.</li>
     <li><strong>How long:</strong> until we have sent the launch and beta emails and you no longer want them, and in any case you can ask us to delete your entry at any time. Waitlist entries that are never used are deleted within 12 months of the public launch.</li>
     <li><strong>Where:</strong> in the same Supabase project as the accounts (Frankfurt, Germany). The list can be read only by us. We do not sell it or share it.</li>
     <li><strong>Unsubscribe or delete:</strong> write to <a href="mailto:torchoffeedom@gmail.com">torchoffeedom@gmail.com</a> and your entry is removed.</li>
   </ul>
   <p>The waitlist page sends your email and answers straight from your browser to our Supabase project. It uses no cookies and no analytics.</p>
 
+  <p>To stop automated junk sign-ups, the server keeps a short-lived, one-way scrambled (hashed) form of the network address each waitlist sign-up comes from, deleted after 24 hours. It cannot be turned back into your address and is not linked to your email.</p>
+
+  <h2 id="payments">Paid plan</h2>
+  <p>Many Feedom features are free. Some need the paid plan (a monthly subscription or a one-time founding lifetime purchase). Payments are run by <strong>ExtensionPay</strong> (extensionpay.com), a payment service for browser extensions, with <strong>Stripe</strong> taking the card payment, each under its own privacy policy. Your card details go to Stripe, never to us.</p>
+  <ul>
+    <li><strong>What the extension sends:</strong> when payments are switched on, Feedom asks ExtensionPay with a random key made for this install whether it has paid. No posts, titles, pictures, settings or activity are sent.</li>
+    <li><strong>What ExtensionPay keeps:</strong> the email you pay with, the plan, and the payment and subscription status, so the plan works on your other browsers when you log in with that email.</li>
+    <li><strong>What we store:</strong> nothing on our own server. The extension keeps the last answer (paid or not, which plan) in your browser so it works offline.</li>
+    <li><strong>Why:</strong> to give you what you bought (performance of our agreement with you).</li>
+    <li><strong>Manage or cancel:</strong> from Feedom, Settings, Account, Manage payment. ExtensionPay and Stripe keep their own purchase and tax records as the law requires.</li>
+  </ul>
+
   <h2>What stays on your device only</h2>
   <ul>
-    <li>The titles and channel names FEEDOM reads from the pages of YouTube, TikTok, Instagram, Facebook and X, to decide what to hide.</li>
-    <li>The pictures it checks. FEEDOM downloads a post's thumbnail from the site's own image servers (the same request the page makes) and checks it with a model that is built into the extension. The picture is not sent to us or to anyone else.</li>
+    <li>The titles and channel names Feedom reads from the pages of YouTube, TikTok, Instagram, Facebook and X, to decide what to hide.</li>
+    <li>The pictures it checks. Feedom downloads a post's thumbnail from the site's own image servers (the same request the page makes) and checks it with a model that is built into the extension. The picture is not sent to us or to anyone else.</li>
     <li>Your activity log: which posts were hidden and why, kept for 7 or 30 days as you choose, and deletable in Settings.</li>
-    <li>Your own words and account lists, what you taught FEEDOM, and the Camera shield state.</li>
+    <li>Your own words and account lists, what you taught Feedom, and the Camera shield state.</li>
     <li>The lock password, if you switch the lock on. Signed in with Google, it exists only on your device. Signed in with email, it is your account password, checked against the account.</li>
   </ul>
 
@@ -54,7 +73,7 @@
   <table>
     <tr><th>Data</th><th>Why</th></tr>
     <tr><td>Email address, and a sign-in method (email and password, or Google). For email sign-in, the password is stored only as a salted hash by our authentication provider. We never see or store your password in readable form.</td><td>To sign you in and to send you the codes you ask for.</td></tr>
-    <tr><td>Your devices: a name such as "Chrome on Mac", the browser family, the FEEDOM version, and when it was last seen.</td><td>To show you your devices and let you remove one.</td></tr>
+    <tr><td>Your devices: a name such as "Chrome on Mac", the browser family, the Feedom version, and when it was last seen.</td><td>To show you your devices and let you remove one.</td></tr>
     <tr><td>Your settings: chosen topics and filters, Weekly blocks, Scroll stop, and how labels and notes show. Not your words, lists, taught examples or log.</td><td>To keep the same settings in every browser.</td></tr>
     <tr><td>Dates: when the account and each record were created or last changed.</td><td>To run sync and fix problems.</td></tr>
   </table>
@@ -63,33 +82,47 @@
   <h2>Service providers</h2>
   <ul>
     <li><strong>Supabase</strong> hosts the database and the sign-in. Our project is in the EU (Frankfurt, Germany).</li>
-    <li><strong>An email provider</strong> delivers the codes you ask for. It sees your email address and the message. It will be named here once chosen.</li>
+    <li><strong>An email provider</strong> delivers the codes you ask for. It sees your email address and the message.</li>
+    <li><strong>ExtensionPay</strong> and <strong>Stripe</strong> only if you buy the paid plan (see "Paid plan").</li>
     <li><strong>Google</strong> only if you choose "Continue with Google".</li>
   </ul>
   <p>These providers act on our behalf and may not use the data for their own purposes. The extension talks to them from its background only; websites cannot reach your account.</p>
 
   <h2>Why we may use it (legal basis)</h2>
-  <p>To provide FEEDOM to you under our agreement with you (the account, sync and device list), and our legitimate interest in keeping the service secure and working.</p>
+  <p>To provide Feedom to you under our agreement with you (the account, sync and device list), and our legitimate interest in keeping the service secure and working.</p>
 
   <h2>How long we keep it</h2>
-  <p>While your account exists. When you delete your account in FEEDOM (Settings, Account, Delete my account), your account and the settings and devices stored with it are deleted at once. Short-lived backups at our hosting provider may keep a copy for a limited time.</p>
+  <p>While your account exists. When you delete your account in Feedom (Settings, Account, Delete my account), your account and the settings and devices stored with it are deleted at once. Short-lived backups at our hosting provider may keep a copy for a limited time.</p>
 
   <h2>Your rights</h2>
-  <p>You can download a copy of everything stored on our server for you from inside FEEDOM (Settings, Account, Download my data). You can also ask us for a copy of your data, to correct it, to delete it, or to object to its use, and you can complain to a data protection authority. In Slovakia that is the Office for Personal Data Protection (Úrad na ochranu osobných údajov Slovenskej republiky). Write to <a href="mailto:torchoffeedom@gmail.com">torchoffeedom@gmail.com</a>. Deleting your account in FEEDOM is the quickest way to delete your data.</p>
+  <p>You can download a copy of everything stored on our server for you from inside Feedom (Settings, Account, Download my data). You can also ask us for a copy of your data, to correct it, to delete it, or to object to its use, and you can complain to the data protection authority in the EU country where you live or work. Write to <a href="mailto:torchoffeedom@gmail.com">torchoffeedom@gmail.com</a>. Deleting your account in Feedom is the quickest way to delete your data.</p>
 
   <h2>Children</h2>
-  <p>An account must be created by an adult, or by a parent for a child. People under 16 should not create an account on their own. FEEDOM can be used on a child's browser by a parent who is signed in.</p>
+  <p>An account must be created by an adult, or by a parent for a child. People under 16 should not create an account on their own. Feedom can be used on a child's browser by a parent who is signed in.</p>
 
-  <h2>Cookies and tracking</h2>
-  <p>This website uses no cookies, no analytics and no third-party scripts. It is hosted on GitHub Pages, and GitHub may log visits as described in its own privacy statement. The extension adds no tracking.</p>
+  <h2 id="cookies">Cookies and tracking</h2>
+  <p>This website sets no cookies and uses no analytics, advertising or third-party scripts. It keeps one item in your browser's local storage, "feedom-consent", to remember your answer to the cookie notice (your choice and the date). It is strictly necessary for the notice to work and never leaves your browser. You can change your answer at any time with "Cookie settings" at the bottom of the home page, or remove it by clearing this site's data in your browser.</p>
+  <p>The site is hosted on GitHub Pages at feedom.world, and GitHub may log visits as described in its own privacy statement. The extension adds no tracking.</p>
 
   <h2>Limited use of Google user data</h2>
-  <p>If you sign in with Google, FEEDOM receives only your email address. It is used to run your account, is not sold, is not used for advertising, and is not shared except with the providers listed above.</p>
+  <p>If you sign in with Google, Feedom receives only your email address. It is used to run your account, is not sold, is not used for advertising, and is not shared except with the providers listed above.</p>
 
   <h2>Changes</h2>
-  <p>If this policy changes, the new version appears here with a new date. Larger changes will also be shown in FEEDOM.</p>
+  <p>If this policy changes, the new version appears here with a new date. Larger changes will also be shown in Feedom.</p>
 
-  <footer><p><a href="./">Back to FEEDOM</a></p></footer>
 </div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-legal"><span>Copyright &copy; 2026 Feedom. Take back your digital freedom.</span><span><a href="./">Home</a> &nbsp;|&nbsp; <a href="privacy.html">Privacy</a> &nbsp;|&nbsp; <a href="terms.html">Terms</a> &nbsp;|&nbsp; <a href="gdpr.html">GDPR</a> &nbsp;|&nbsp; <button class="linkish" type="button" data-cookie-open>Cookie settings</button> &nbsp;|&nbsp; <a href="mailto:torchoffeedom@gmail.com">torchoffeedom@gmail.com</a></span></div>
+</footer>
+<div class="cookie" id="cookie" role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-text" hidden>
+  <h2 id="cookie-title">Your privacy</h2>
+  <p id="cookie-text">feedom.world uses no advertising, tracking or analytics cookies. We keep only what the site needs to work, such as this choice, in your browser. <a href="privacy.html#cookies">Learn more</a></p>
+  <div class="cookie-btns">
+    <button class="btn btn-ghost-solid" type="button" data-cookie="essential">Only essential</button>
+    <button class="btn" type="button" data-cookie="all">Accept</button>
+  </div>
+</div>
+<script src="cookie.js"></script>
 </body>
 </html>
