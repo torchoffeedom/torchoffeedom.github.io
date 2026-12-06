@@ -1,10 +1,10 @@
 /* FEEDOM waitlist page.
  *
- * Three jobs: flip the hero from CONSUME to CONTROL, take the email, then take the 5-question survey.
+ * Two jobs: take the email, then take the 5-question survey.
  *
  * THE ONE SETTING THAT MATTERS (now live: true, the database side was applied on 2026-11-20)
  *   live: false  -> draft mode. Nothing is sent anywhere. Test entries are kept in this browser only
- *                   (localStorage, key "feedom-waitlist-draft") and a black note shows at the top of the page.
+ *                   (localStorage, key "feedom-waitlist-draft") and a dark note shows at the top of the page.
  *   live: true   -> emails and answers go to the FEEDOM Supabase project (Frankfurt) through two
  *                   functions, join_waitlist and save_waitlist_survey. Apply
  *                   backend/supabase/migrations/20261120000001_waitlist.sql first, or every sign-up fails.
@@ -30,20 +30,6 @@
   var screens = { landing: $('#landing'), confirm: $('#confirm'), thanks: $('#thanks') };
   var surveyToken = null;       // in memory only
   var joinedEmail = null;
-
-  // ---------- the CONSUME / CONTROL switch ----------
-  var hero = $('.hero');
-  var sw = $('#mode-switch');
-  var hint = $('#switch-hint');
-  function setMode(mode) {
-    var control = mode === 'control';
-    hero.setAttribute('data-mode', control ? 'control' : 'consume');
-    sw.setAttribute('aria-checked', control ? 'true' : 'false');
-    hint.textContent = control ? 'CONTROL mode on. Flip it back to see the feed as it was.' : 'Flip the switch.';
-  }
-  sw.addEventListener('click', function () {
-    setMode(sw.getAttribute('aria-checked') === 'true' ? 'consume' : 'control');
-  });
 
   // ---------- draft mode note ----------
   if (!CONFIG.live) $('#draft-note').hidden = false;
@@ -168,7 +154,7 @@
   $('#share-btn').addEventListener('click', function () {
     var note = $('#share-note');
     var url = location.origin + location.pathname;
-    var data = { title: 'FEEDOM', text: 'Burn the Feed. Claim Your Feedom. Join the FEEDOM waitlist.', url: url };
+    var data = { title: 'FEEDOM', text: 'Take back your digital freedom. Join the free FEEDOM beta.', url: url };
     if (navigator.share) { navigator.share(data).catch(function () { /* closed by the person */ }); return; }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(url).then(
