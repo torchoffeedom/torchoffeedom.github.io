@@ -5,7 +5,7 @@
    - full-bleed tiles that alternate light and dark; the colour change is the divider
    - pill buttons, press state scale(0.95), no shadows on UI; shadows only inside the laptop picture
    - SF Pro on Apple devices (system-ui), Inter where installed, then the platform sans
-   The dove logo is pixel art: keep it at whole-number sizes. */
+   Logo: "grid, one filtered" (six posts, one removed). Glyph in assets/logo-mark*.svg. */
 
 :root {
   --blue: #0066cc;
@@ -56,7 +56,7 @@ h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 600; color: in
 .wrap { width: min(var(--wrap), 100% - 44px); margin-inline: auto; }
 .wide { width: min(var(--wide), 100% - 44px); margin-inline: auto; }
 .center { text-align: center; }
-.dove { image-rendering: pixelated; shape-rendering: crispEdges; color: currentColor; }
+.logo { color: currentColor; }
 
 /* ---------- buttons ---------- */
 .btn {
@@ -86,7 +86,7 @@ h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 600; color: in
 .gnav a { color: rgba(255,255,255,.8); font-size: 12px; letter-spacing: -0.12px; }
 .gnav a:hover { color: #fff; text-decoration: none; }
 .gnav-home { display: inline-flex; align-items: center; gap: 8px; color: #fff !important; }
-.gnav-home svg { width: 35px; height: 33px; }
+.gnav-home svg, .gnav-home img { width: 18px; height: 18px; }
 .gnav-links { display: flex; gap: 36px; list-style: none; margin: 0; padding: 0; }
 .gnav-menu { display: none; background: none; border: 0; color: #fff; width: 44px; height: 44px; padding: 0; cursor: pointer; }
 .gnav-menu svg { width: 18px; height: 18px; margin: auto; }
@@ -145,7 +145,7 @@ h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 600; color: in
 /* menu bar */
 .menubar { position: absolute; z-index: 8; inset: 0 0 auto 0; height: 2.35cqw; display: flex; align-items: center; gap: 1.5cqw; padding: 0 1.6cqw; font-size: .95cqw; color: #1d1d1f; background: rgba(255,255,255,.28); -webkit-backdrop-filter: blur(12px) saturate(160%); backdrop-filter: blur(12px) saturate(160%); }
 .menubar b { font-weight: 600; }
-.menubar .mb-dove { width: 1.35cqw; height: 1.35cqw; border-radius: .3cqw; }
+.menubar .mb-logo { width: 1.35cqw; height: 1.35cqw; border-radius: .3cqw; }
 .menubar .mb-right { margin-left: auto; display: flex; align-items: center; gap: 1.2cqw; }
 .menubar svg.mi { width: 1.15cqw; height: 1.15cqw; }
 .batt { width: 1.9cqw; height: .9cqw; border: .1cqw solid #1d1d1f; border-radius: .25cqw; position: relative; padding: .1cqw; }
@@ -390,12 +390,12 @@ h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 600; color: in
 .dark .wl-error, .black .wl-error { color: #ff6961; }
 .consent { font-size: 12px; letter-spacing: -0.12px; color: var(--ink-48); margin: 12px 0 0; line-height: 1.4; }
 .dark .consent, .black .consent { color: #a1a1a6; }
-.final-dove { width: 70px; height: 66px; margin: 0 auto 28px; color: #fff; }
+.final-logo { display: block; width: 72px; height: 72px; margin: 0 auto 28px; color: #fff; }
 
 /* ---------- survey screens ---------- */
 .screen { padding: 64px 0 96px; outline: none; }
 .screen .wrap { max-width: 720px; }
-.screen-dove { width: 70px; height: 66px; margin: 0 auto 24px; }
+.screen-logo { width: 56px; height: 56px; margin: 0 auto 24px; }
 .screen h1 { font-size: 48px; line-height: 1.08; letter-spacing: -0.28px; text-align: center; }
 .screen .lead-airy { text-align: center; }
 .q { border: 0; margin: 40px 0 0; padding: 0; }

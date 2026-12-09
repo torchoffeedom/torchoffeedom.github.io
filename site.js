@@ -32,8 +32,8 @@
     stores: { chrome: '', edge: '', firefox: '', safari: '' },
     trialDays: 7,
     plans: {
-      monthly: { price: '$4.99', per: 'a month', url: '' },
-      founding: { price: '$78', per: 'once, yours for good', url: '' }
+      monthly: { price: '€4.99', per: 'a month', url: '' },
+      founding: { price: '€78', per: 'once, yours for good', url: '' }
     }
   };
 
