@@ -31,5 +31,58 @@
 <footer class="foot">
   <div class="wrap foot-legal"><span>Copyright &copy; 2026 Feedom. Take back your digital freedom.</span><span><a href="../">Feedom home</a> &nbsp;|&nbsp; feedom.world</span></div>
 </footer>
+<!-- Feedom: password reset and link errors on auth/confirmed.html. Paste just before </body>. -->
+<div class="wrap center" id="fd-reset" hidden style="max-width:420px;margin:0 auto 64px">
+  <h2 style="font-size:28px;margin-bottom:12px">Choose a new password</h2>
+  <form id="fd-reset-form">
+    <input id="fd-pw1" type="password" autocomplete="new-password" minlength="8" required placeholder="New password" style="display:block;width:100%;margin:8px 0;padding:12px 14px;border:1px solid #ccc;border-radius:12px;font-size:17px">
+    <input id="fd-pw2" type="password" autocomplete="new-password" minlength="8" required placeholder="New password again" style="display:block;width:100%;margin:8px 0 16px;padding:12px 14px;border:1px solid #ccc;border-radius:12px;font-size:17px">
+    <button class="btn" type="submit" id="fd-reset-btn">Save new password</button>
+  </form>
+  <p class="muted" id="fd-reset-msg" style="margin-top:16px"></p>
+</div>
+<script>
+(function () {
+  var SB_URL = 'https://wcghlceaoepxgscvjewb.supabase.co';
+  var SB_KEY = 'sb_publishable_95UfNf7TE6ayqQBRcyGaDQ_wyA34b_Q';
+  var p = new URLSearchParams(location.hash.slice(1));
+  if (location.hash) history.replaceState(null, '', location.pathname);
+  var main = document.querySelector('main .center');
+  var h1 = main && main.querySelector('h1');
+  var lead = main && main.querySelector('.lead-airy');
+  if (p.get('error')) {
+    if (h1) h1.textContent = 'This link has already been used.';
+    if (lead) lead.textContent = 'Each email link works once. Go back to Feedom and sign in. If you forgot your password, ask for a new reset email there.';
+    return;
+  }
+  if (p.get('type') !== 'recovery' || !p.get('access_token')) return;
+  var token = p.get('access_token');
+  if (main) main.hidden = true;
+  var box = document.getElementById('fd-reset');
+  document.querySelector('main').appendChild(box);
+  box.hidden = false;
+  var msg = document.getElementById('fd-reset-msg');
+  document.getElementById('fd-reset-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var a = document.getElementById('fd-pw1').value, b = document.getElementById('fd-pw2').value;
+    if (a !== b) { msg.textContent = 'The two passwords are not the same.'; return; }
+    var btn = document.getElementById('fd-reset-btn'); btn.disabled = true; msg.textContent = 'Saving...';
+    fetch(SB_URL + '/auth/v1/user', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', apikey: SB_KEY, Authorization: 'Bearer ' + token },
+      body: JSON.stringify({ password: a })
+    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (res.ok) {
+          document.getElementById('fd-reset-form').hidden = true;
+          msg.textContent = 'Password saved. Go back to Feedom in your browser and sign in with your new password. You can close this tab.';
+        } else {
+          btn.disabled = false;
+          msg.textContent = (res.j && (res.j.msg || res.j.message)) || 'That did not work. Ask for a new reset email in Feedom.';
+        }
+      }).catch(function () { btn.disabled = false; msg.textContent = 'No connection. Try again.'; });
+  });
+})();
+</script>
 </body>
 </html>
