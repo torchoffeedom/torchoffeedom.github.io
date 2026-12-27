@@ -21,7 +21,7 @@
 <main class="doc">
 <div class="wrap">
   <h1>Privacy policy</h1>
-  <p class="muted">Last updated: 6 December 2026.</p>
+  <p class="muted">Last updated: 26 December 2026.</p>
 
   <h2>Who is responsible</h2>
   <p>Feedom makes and runs this website and the Feedom extension, and is the "controller" of your personal data under the GDPR. Contact: <a href="mailto:torchoffeedom@gmail.com">torchoffeedom@gmail.com</a>. Your rights under the GDPR are set out on our <a href="gdpr.html">GDPR page</a>.</p>
@@ -29,11 +29,11 @@
   <h2>The short version</h2>
   <div class="box">
     <ul>
-      <li>The check of posts runs <strong>on your device</strong>. Titles, channel names, pictures and your activity are <strong>never sent to us</strong>.</li>
-      <li>Feedom needs an account to switch on. The account stores your <strong>email address</strong>, a <strong>list of your devices</strong> and your <strong>settings</strong>. Nothing else.</li>
+      <li>The check of posts runs <strong>on your device</strong>. Titles, channel names, pictures and your activity are <strong>never sent to us</strong>, unless you switch on the optional <strong>cloud check</strong>, which sends only the visible text of posts Feedom is unsure about (see "Cloud check").</li>
+      <li>Free needs no account. You need one for the free week, sync and the cloud check. It stores your <strong>email address</strong>, a <strong>list of your devices</strong> and your <strong>settings</strong>. Nothing else.</li>
       <li>We do not sell data, show ads, or use analytics or tracking.</li>
-      <li>If you buy the paid plan, the payment is handled by <strong>ExtensionPay</strong> and <strong>Stripe</strong>. We never see your card details.</li>
-      <li>You can delete your account, and everything stored with it, from inside Feedom at any time.</li>
+      <li>If you buy Pro or Max, the payment is handled by <strong>ExtensionPay</strong> and <strong>Stripe</strong>. We never see your card details.</li>
+      <li>You can delete your account, and everything stored with it, from inside Feedom at any time. Only a scrambled record that your email already had the free trial stays (see "How long we keep it").</li>
     </ul>
   </div>
 
@@ -50,22 +50,33 @@
 
   <p>To stop automated junk sign-ups, the server keeps a short-lived, one-way scrambled (hashed) form of the network address each waitlist sign-up comes from, deleted after 24 hours. It cannot be turned back into your address and is not linked to your email.</p>
 
-  <h2 id="payments">Paid plan</h2>
-  <p>Many Feedom features are free. Some need the paid plan (a monthly subscription or a one-time founding lifetime purchase). Payments are run by <strong>ExtensionPay</strong> (extensionpay.com), a payment service for browser extensions, with <strong>Stripe</strong> taking the card payment, each under its own privacy policy. Your card details go to Stripe, never to us.</p>
+  <h2 id="payments">Paid plans</h2>
+  <p>Some Feedom features are free. Others need Pro or Max (a monthly or yearly subscription, or a one-time Lifetime purchase of Max). Payments are run by <strong>ExtensionPay</strong> (extensionpay.com), a payment service for browser extensions, with <strong>Stripe</strong> taking the card payment, each under its own privacy policy. Your card details go to Stripe, never to us.</p>
   <ul>
-    <li><strong>What the extension sends:</strong> when payments are switched on, Feedom asks ExtensionPay with a random key made for this install whether it has paid. No posts, titles, pictures, settings or activity are sent.</li>
+    <li><strong>What the extension sends:</strong> when payments are switched on, Feedom asks ExtensionPay with a random key made for this install whether it has paid, and for which plan. No posts, titles, pictures, settings or activity are sent.</li>
     <li><strong>What ExtensionPay keeps:</strong> the email you pay with, the plan, and the payment and subscription status, so the plan works on your other browsers when you log in with that email.</li>
     <li><strong>What we store:</strong> nothing on our own server. The extension keeps the last answer (paid or not, which plan) in your browser so it works offline.</li>
     <li><strong>Why:</strong> to give you what you bought (performance of our agreement with you).</li>
     <li><strong>Manage or cancel:</strong> from Feedom, Settings, Account, Manage payment. ExtensionPay and Stripe keep their own purchase and tax records as the law requires.</li>
   </ul>
 
+  <h2 id="cloud">Cloud check (optional, off unless you switch it on)</h2>
+  <p>When Feedom cannot tell a post's topic on your device, it can ask for a second opinion. This happens only if you switch on Cloud check in Settings, and only with Max or during the free week.</p>
+  <ul>
+    <li><strong>What is sent:</strong> the visible text of that post (its title, caption, hashtags, account name and the site's own picture description), at most 600 characters, together with your sign-in token so our server knows the request is yours, and the ExtensionPay key of this install to check your plan. No pictures, no web addresses, no activity, no settings.</li>
+    <li><strong>Where it goes:</strong> to our server function at Supabase (Frankfurt, Germany), which passes the text to an AI model run by <strong>Google</strong> (the Gemini API, paid service, under terms that do not allow Google to use it to train its models) and returns only the topic, such as "Food" or "Gambling".</li>
+    <li><strong>What is stored:</strong> not the text. Our server keeps a one-way scrambled (hashed) form of the text with the topics the model gave, so a post that many people see is asked about only once, for 30 days. It keeps how many posts your account checked each day, for the daily limit, for 60 days. Your browser keeps the last answers so the same post is never sent twice.</li>
+    <li><strong>Why:</strong> to give you the feature you switched on (performance of our agreement with you). Switch it off at any time; from then on nothing is sent.</li>
+  </ul>
+
   <h2>What stays on your device only</h2>
   <ul>
-    <li>The titles and channel names Feedom reads from the pages of YouTube, TikTok, Instagram, Facebook and X, to decide what to hide.</li>
+    <li>The titles and channel names Feedom reads from the pages of YouTube, TikTok, Instagram, Facebook and X, to decide what to hide (except the text of unsure posts if you switch on the cloud check).</li>
     <li>The pictures it checks. Feedom downloads a post's thumbnail from the site's own image servers (the same request the page makes) and checks it with a model that is built into the extension. The picture is not sent to us or to anyone else.</li>
     <li>Your activity log: which posts were hidden and why, kept for 7 or 30 days as you choose, and deletable in Settings.</li>
-    <li>Your own words and account lists, what you taught Feedom, and the Camera shield state.</li>
+    <li>Your own words and account lists, and what you taught Feedom.</li>
+    <li>The counts behind the loops, the Feed check, the session clock, Scroll stop and Focus: which kinds of posts came by and for how long. They are kept in your browser and never sent to us.</li>
+    <li>The addresses of other websites you give set times to. Feedom compares only the address of the page with your list, and does not read those pages. The list itself is part of your settings, so it is synced if you are signed in with Pro or Max.</li>
     <li>The lock password, if you switch the lock on. Signed in with Google, it exists only on your device. Signed in with email, it is your account password, checked against the account.</li>
   </ul>
 
@@ -74,8 +85,10 @@
     <tr><th>Data</th><th>Why</th></tr>
     <tr><td>Email address, and a sign-in method (email and password, or Google). For email sign-in, the password is stored only as a salted hash by our authentication provider. We never see or store your password in readable form.</td><td>To sign you in and to send you the codes you ask for.</td></tr>
     <tr><td>Your devices: a name such as "Chrome on Mac", the browser family, the Feedom version, and when it was last seen.</td><td>To show you your devices and let you remove one.</td></tr>
-    <tr><td>Your settings: chosen topics and filters, Weekly blocks, Scroll stop, and how labels and notes show. Not your words, lists, taught examples or log.</td><td>To keep the same settings in every browser.</td></tr>
+    <tr><td>Your settings, only with Pro, Max or the free week: chosen topics and filters, the Loop breaker and Focus choices, set times and the websites in them, Evening mode, the opening pause, Scroll stop, and how labels and notes show. Not your words, lists, taught examples or log.</td><td>To keep the same settings in every browser.</td></tr>
     <tr><td>Dates: when the account and each record were created or last changed.</td><td>To run sync and fix problems.</td></tr>
+    <tr><td>Free trial record: a one-way scrambled (hashed) form of your email address, with the dates your free trial started and ended. Before hashing, the address is put in a standard form (lowercase, anything after a "+" removed, and for Gmail the dots removed). The record cannot be turned back into your email and holds nothing else.</td><td>So the 7-day free trial is given once per person, also after an account is deleted and made again.</td></tr>
+    <tr><td>Only with the cloud check on: a one-way scrambled (hashed) form of a post's text with the topics found for it (not linked to you), and how many posts your account checked each day.</td><td>To answer the same post once for everyone, and to keep each account within the daily limit.</td></tr>
   </table>
   <p>With Google sign-in, Google tells our authentication provider your email address. We use only that.</p>
 
@@ -83,16 +96,18 @@
   <ul>
     <li><strong>Supabase</strong> hosts the database and the sign-in. Our project is in the EU (Frankfurt, Germany).</li>
     <li><strong>An email provider</strong> delivers the codes you ask for. It sees your email address and the message.</li>
-    <li><strong>ExtensionPay</strong> and <strong>Stripe</strong> only if you buy the paid plan (see "Paid plan").</li>
-    <li><strong>Google</strong> only if you choose "Continue with Google".</li>
+    <li><strong>ExtensionPay</strong> and <strong>Stripe</strong> only if you buy Pro or Max (see "Paid plans").</li>
+    <li><strong>Google</strong> only if you choose "Continue with Google", and the Google Gemini API only if you switch on the cloud check (see "Cloud check").</li>
   </ul>
   <p>These providers act on our behalf and may not use the data for their own purposes. The extension talks to them from its background only; websites cannot reach your account.</p>
 
   <h2>Why we may use it (legal basis)</h2>
-  <p>To provide Feedom to you under our agreement with you (the account, sync and device list), and our legitimate interest in keeping the service secure and working.</p>
+  <p>To provide Feedom to you under our agreement with you (the account, sync and device list), and our legitimate interest in keeping the service secure and working. The free trial record is kept on the basis of our legitimate interest in offering the free trial only once per person and preventing its misuse.</p>
 
   <h2>How long we keep it</h2>
   <p>While your account exists. When you delete your account in Feedom (Settings, Account, Delete my account), your account and the settings and devices stored with it are deleted at once. Short-lived backups at our hosting provider may keep a copy for a limited time.</p>
+  <p>The free trial record is the one exception: it is not linked to your account and stays after you delete it, so that signing up again with the same email does not start a new trial. It holds only the hashed email and the trial dates, and is deleted 3 years after the trial ended. You can ask us to delete it sooner; you then may not get a free trial again.</p>
+  <p>Cloud check records: the hashed post texts with their topics are deleted after 30 days, and the daily counts after 60 days or at once when you delete your account.</p>
 
   <h2>Your rights</h2>
   <p>You can download a copy of everything stored on our server for you from inside Feedom (Settings, Account, Download my data). You can also ask us for a copy of your data, to correct it, to delete it, or to object to its use, and you can complain to the data protection authority in the EU country where you live or work. Write to <a href="mailto:torchoffeedom@gmail.com">torchoffeedom@gmail.com</a>. Deleting your account in Feedom is the quickest way to delete your data.</p>

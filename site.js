@@ -7,13 +7,15 @@
  *                    functions, join_waitlist and save_waitlist_survey (migration 20261120000001_waitlist.sql).
  *   live: false   -> draft mode. Nothing is sent anywhere. Test entries are kept in this browser only
  *                    (localStorage, key "feedom-waitlist-draft") and a dark note shows at the top of the page.
- *   stores        -> store page of each browser. Empty means the card says "Coming with the beta"
- *                    (Safari says "In final testing" until its link is set).
- *   plans         -> the paid plans on the Pricing cards. Keep them the same as PAYMENTS.PLANS in
- *                    extension/src/background/config.js. Payments run through ExtensionPay (extensionpay.com,
- *                    with Stripe) inside the extension, so the buttons point to Download by default. Set url
- *                    only if you have a web link to ExtensionPay's payment page for that plan.
- *   trialDays     -> shown in the Pricing line; 0 hides the trial sentence.
+ *   stores        -> store page of each browser and phone. Empty: browsers say "Coming with the beta"
+ *                    (Safari "In final testing"), iPhone "Coming in 2027", Android "Planned".
+ *   plans         -> the prices on the Max and Pro cards. Keep them the same as PAYMENTS in
+ *                    extension/src/background/config.js and as the plans at ExtensionPay. People pay inside
+ *                    the extension (ExtensionPay with Stripe), so there is no payment link here.
+ *   selling       -> false: the plan buttons lead to the beta sign-up and a note says the prices are planned.
+ *                    true: the buttons say "Get Max", "Get Pro" and "Get Feedom", lead to Download, and the
+ *                    note disappears. Set it to true only when the version with Free, Pro and Max is in the
+ *                    stores and all its plans exist at ExtensionPay.
  *
  * The Supabase address and key below are public by design (the extension uses the same pair). The database
  * allows this key to call the two functions and nothing else: it cannot read the list.
@@ -29,11 +31,11 @@
     supabaseUrl: 'https://wcghlceaoepxgscvjewb.supabase.co',
     supabaseKey: 'sb_publishable_95UfNf7TE6ayqQBRcyGaDQ_wyA34b_Q',
     timeoutMs: 10000,
-    stores: { chrome: '', edge: '', firefox: '', safari: '' },
-    trialDays: 7,
+    stores: { chrome: 'https://chromewebstore.google.com/detail/feedom/icofjhenlhakbioghajlklomeefidain', edge: '', firefox: '', safari: '', ios: '', android: '' },
+    selling: false,
     plans: {
-      monthly: { price: '€4.99', per: 'a month', url: '' },
-      founding: { price: '€78', per: 'once, yours for good', url: '' }
+      max: { year: ['€24.99', 'a year, or €78 once and keep it'], month: ['€4.99', 'a month, or €78 once and keep it'] },
+      pro: { year: ['€17.99', 'a year'], month: ['€2.99', 'a month'] }
     }
   };
 
@@ -61,7 +63,9 @@
   // ---------- store links ----------
   (function () {
     var ua = navigator.userAgent;
-    var mine = /Firefox\//.test(ua) ? 'firefox'
+    var mine = /iPhone|iPad/.test(ua) ? 'ios'
+      : /Android/.test(ua) ? 'android'
+      : /Firefox\//.test(ua) ? 'firefox'
       : /Edg\//.test(ua) ? 'edge'
       : /Chrome\//.test(ua) ? 'chrome'
       : /Safari\//.test(ua) ? 'safari' : '';
@@ -72,7 +76,8 @@
       if (url) {
         anyLive = true;
         a.href = url;
-        a.classList.remove('is-soon', 'is-testing');
+        a.classList.remove('is-soon', 'is-testing', 'is-year', 'is-planned');
+        if (key === 'ios' || key === 'android') a.classList.add('is-phone');
         a.classList.add('is-live');
         a.removeAttribute('aria-disabled');
         a.target = '_blank';
@@ -80,28 +85,34 @@
       }
       if (key === mine) { a.classList.add('is-mine'); a.parentNode.insertBefore(a, a.parentNode.firstChild); }
     });
-    if (anyLive) $('#download-lede').textContent = 'Free during the beta. Pick your browser below.';
+    if (anyLive) $('#download-lede').textContent = 'On Chrome today. Other browsers and phones next.';
   })();
 
   // ---------- pricing ----------
   (function () {
-    Object.keys(CONFIG.plans).forEach(function (key) {
-      var plan = CONFIG.plans[key];
-      var price = $('[data-price="' + key + '"]');
-      var per = $('[data-per="' + key + '"]');
-      var buy = $('[data-buy="' + key + '"]');
-      if (price && plan.price) price.textContent = plan.price;
-      if (per && plan.per) per.textContent = plan.per;
-      if (buy && plan.url) { buy.href = plan.url; buy.target = '_blank'; buy.rel = 'noopener'; }
-    });
-    var lede = $('#pricing-lede');
-    if (lede) {
-      if (CONFIG.trialDays > 0) lede.textContent = 'Every paid feature is yours to try free for ' + CONFIG.trialDays + ' days. No card needed to start.';
-      else lede.hidden = true;
+    // Yearly first; the two buttons switch every card.
+    function showPrices(period) {
+      Object.keys(CONFIG.plans).forEach(function (key) {
+        var plan = CONFIG.plans[key][period];
+        $('[data-price="' + key + '"]').textContent = plan[0];
+        $('[data-per="' + key + '"]').textContent = plan[1];
+      });
+      $$('[data-bill]').forEach(function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-bill') === period ? 'true' : 'false');
+      });
     }
-    $$('[data-buy]').forEach(function (a) {
-      if (CONFIG.trialDays <= 0 && a.textContent.indexOf('free') !== -1) a.textContent = 'Get the full toolkit';
+    $$('[data-bill]').forEach(function (b) {
+      b.addEventListener('click', function () { showPrices(b.getAttribute('data-bill')); });
     });
+    showPrices('year');
+    if (CONFIG.selling) {
+      var labels = { max: 'Get Max', pro: 'Get Pro', free: 'Get Feedom' };
+      $$('[data-buy]').forEach(function (a) {
+        a.href = '#download';
+        a.textContent = labels[a.getAttribute('data-buy')];
+      });
+      $('#plans-note').hidden = true;
+    }
   })();
 
   // ---------- draft mode note ----------
